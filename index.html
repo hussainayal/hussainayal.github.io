@@ -1,0 +1,1332 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hussain Ayal — Ideas in Motion</title>
+<meta name="claude:search" content="A bilingual English and Arabic personal portfolio for a creative and marketing strategist, built as a kinetic poster. Visitors scatter a particle-made name with the cursor, watch the page change colour from cobalt to bone, ink, orange and lilac as they scroll, flip through stacked discipline cards, hover project titles to reveal covers, drag a slider that turns a brief into a message, move polaroids around a table, and fill in a mad-libs brief that folds into a paper plane. It looks like an energetic Swiss-pop design studio site with huge type and constant motion.">
+<meta name="description" content="Hussain Ayal — Creative & Marketing Strategist. Strategy, ideas, content, scripts and campaigns.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 48 48%22%3E%3Crect width=%2248%22 height=%2248%22 rx=%2212%22 fill=%22%232234FF%22/%3E%3Ccircle cx=%2234%22 cy=%2214%22 r=%226%22 fill=%22%23FF5B2E%22/%3E%3Ctext x=%2210%22 y=%2236%22 font-size=%2222%22 font-weight=%22900%22 fill=%22%23F2EFE8%22 font-family=%22Arial Black%22%3EH%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;500;700;900&family=Inter+Tight:wght@400;500;600&family=Caveat:wght@500;700&family=Alexandria:wght@400;600;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: loud, playful, confident — a strategist who thinks in motion.
+   IDEA: a kinetic poster that keeps changing its mind: the page re-colours itself scene by scene, type moves, things can be grabbed.
+   PICTURE: the name built from thousands of particles that scatter under the cursor, beside a pop-art portrait wrapped in a spinning ring.
+   COLOUR+TYPE: electric cobalt, bone, ink, signal orange, soft lilac; Unbounded + Inter Tight / Alexandria + IBM Plex Sans Arabic, Caveat for handwriting.
+   LAYOUT: full-bleed colour scenes, giant type, sticky stacked cards, a draggable table — everything edge to edge. */
+:root{color-scheme:light;--co:#2234FF;--bo:#F2EFE8;--ink:#0B0B0F;--or:#FF5B2E;--li:#C9C3FF;--bg:var(--co);--fg:var(--bo);--ac:var(--or);--d:"Unbounded","Arial Black",sans-serif;--b:"Inter Tight",system-ui,sans-serif;--h:"Caveat",cursive}
+:root[lang=ar]{--d:"Alexandria","IBM Plex Sans Arabic",sans-serif;--b:"IBM Plex Sans Arabic",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{overflow-x:clip;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 var(--b);overflow-x:clip;transition:color .9s cubic-bezier(.6,0,.2,1);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--d);font-weight:900;line-height:.95;margin:0;letter-spacing:-.03em;text-wrap:balance}
+:root[lang=ar] h1,:root[lang=ar] h2,:root[lang=ar] h3{letter-spacing:0;line-height:1.25}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ac);outline-offset:4px}
+.wrap{max-width:1340px;margin-inline:auto;padding-inline:max(4vw,20px)}
+.sec{padding-block:clamp(90px,11vw,170px);position:relative}
+.tag{display:inline-flex;align-items:center;gap:10px;font:500 13px/1 var(--d);letter-spacing:.04em;padding:10px 16px;border:1.5px solid currentColor;border-radius:999px;margin-bottom:28px}
+.tag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ac)}
+.big{font-size:clamp(46px,7.4vw,120px)}
+.note{font-size:13px;opacity:.7;margin-top:26px}
+.rv{opacity:0;transform:translateY(60px) rotate(1.5deg);transition:opacity 1s cubic-bezier(.2,.8,.1,1),transform 1.1s cubic-bezier(.2,.8,.1,1)}
+.rv.in{opacity:1;transform:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv,.kin .lt,.scene>.wrap{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<!-- ============ LOADER: counter ============ -->
+<style>
+#ld{position:fixed;inset:0;z-index:300;background:var(--co);color:var(--bo);display:flex;align-items:flex-end;justify-content:space-between;padding:4vw;animation:ldUp 1s 1.9s cubic-bezier(.8,0,.2,1) forwards}
+#ld b{font:900 clamp(100px,22vw,340px)/.8 "Unbounded","Arial Black",sans-serif;letter-spacing:-.05em}
+#ld span{font:500 14px/1.4 "Unbounded",sans-serif;max-width:12em;text-align:end}
+#ld i{position:absolute;inset-inline:0;bottom:0;height:10px;background:var(--or);transform-origin:left;animation:bar 1.8s cubic-bezier(.6,0,.2,1) forwards}
+@keyframes bar{from{transform:scaleX(0)}}@keyframes ldUp{to{transform:translateY(-100%)}}
+</style>
+<div id="ld" aria-hidden="true"><b id="ldn">000</b><span>HUSSAIN AYAL<br>IDEAS IN MOTION</span><i></i></div>
+
+<!-- ============ NAV ============ -->
+<style>
+#nav{position:fixed;inset:0 0 auto;z-index:100;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:18px max(4vw,20px);color:var(--fg);pointer-events:none;transition:color .9s}
+#nav>*{pointer-events:auto}
+#nav{transition:color .9s,background-color .6s,top .6s cubic-bezier(.3,1.4,.5,1),margin .6s cubic-bezier(.3,1.4,.5,1),padding .6s cubic-bezier(.3,1.4,.5,1),border-radius .6s,box-shadow .6s,transform .7s cubic-bezier(.3,1.3,.5,1);top:0;border-radius:0}
+#nav.solid{background:color-mix(in srgb,var(--bg) 80%,transparent);-webkit-backdrop-filter:blur(16px) saturate(140%);backdrop-filter:blur(16px) saturate(140%);pointer-events:auto}
+#nav.deep{top:12px;margin-inline:max(3vw,10px);padding:8px 8px 8px 22px;border-radius:999px;box-shadow:0 18px 40px -22px rgba(0,0,0,.45),inset 0 0 0 1.5px color-mix(in srgb,var(--fg) 18%,transparent)}
+:root[dir=rtl] #nav.deep{padding:8px 22px 8px 8px}
+#nav.hide{transform:translateY(calc(-100% - 30px))}
+.lx{display:inline-block;max-width:9ch;overflow:hidden;white-space:nowrap;vertical-align:bottom;transition:max-width .7s cubic-bezier(.7,0,.2,1),opacity .5s}
+#nav.solid .lx{max-width:0;opacity:0}@media(max-width:700px){.lx{max-width:0;opacity:0}}
+.nsec{position:absolute;left:50%;top:50%;translate:-50% -50%;display:flex;align-items:center;gap:12px;font:700 15px/1 var(--d);opacity:0;scale:.7;transition:opacity .5s,scale .6s cubic-bezier(.3,1.6,.5,1);pointer-events:none}
+#nav.deep .nsec{opacity:1;scale:1}
+.nsec b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ac);color:var(--bg);font-size:12px}
+.nlab{display:grid;overflow:hidden;height:1.3em;min-width:9em}
+.nlab span{grid-area:1/1;white-space:nowrap;line-height:1.3}
+.pr{position:relative;width:46px;height:46px;display:grid;place-items:center;font:700 11px var(--d)}
+.pr svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.pr circle{fill:none;stroke-width:3}.pr .bgc{stroke:color-mix(in srgb,currentColor 18%,transparent)}
+#ringP{stroke:var(--ac);stroke-dasharray:113;stroke-dashoffset:113;stroke-linecap:round}
+.burger{rotate:var(--jl,0deg);transition:rotate .2s}
+.pill{transition:background .3s,color .3s,transform .4s cubic-bezier(.3,1.6,.5,1)}.pill:hover{transform:translateY(-3px) rotate(-3deg)}
+#dots{position:fixed;inset-inline-end:18px;top:50%;translate:0 -50%;z-index:95;display:flex;flex-direction:column;gap:12px;opacity:0;pointer-events:none;transition:opacity .5s,transform .6s cubic-bezier(.3,1.4,.5,1);transform:translateX(30px)}
+:root[dir=rtl] #dots{transform:translateX(-30px)}
+#dots.show{opacity:1;pointer-events:auto;transform:none}
+#dots a{position:relative;display:block;width:12px;height:12px;border-radius:999px;border:2px solid var(--fg);transition:height .5s cubic-bezier(.3,1.6,.5,1),background .3s,border-color .9s}
+#dots a.on{height:38px;background:var(--ac);border-color:var(--ac)}
+#dots a span{position:absolute;inset-inline-end:24px;top:50%;translate:0 -50%;white-space:nowrap;font:700 12px var(--d);background:var(--fg);color:var(--bg);padding:6px 10px;border-radius:999px;opacity:0;transform:translateX(10px);transition:opacity .3s,transform .4s cubic-bezier(.3,1.6,.5,1);pointer-events:none}
+#dots a:hover span{opacity:1;transform:none}
+#menu ol:hover a{opacity:.35}#menu ol a:hover{opacity:1;transform:translateX(24px)}
+:root[dir=rtl] #menu ol a:hover{transform:translateX(-24px)}
+#menu a{transition:transform .8s cubic-bezier(.2,.8,.1,1),color .3s,opacity .3s}
+#menu a.here::after{content:"●";font-size:.35em;color:var(--bo);margin-inline-start:.4em;animation:pulse 1.4s infinite}
+@media(max-width:900px){.nsec,#dots{display:none}.pr{width:40px;height:40px;font-size:10px}}
+@media (prefers-reduced-motion:reduce){#nav.hide{transform:none}}
+#nav.open{background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.logo{font:900 22px/1 "Unbounded","Arial Black",sans-serif;letter-spacing:-.04em;display:flex;align-items:center;gap:0}.logo i{margin:0 6px}
+.logo i{width:10px;height:10px;border-radius:50%;background:var(--ac);display:inline-block;animation:pulse 2s infinite}
+@keyframes pulse{50%{transform:scale(1.6)}}
+.nr{display:flex;gap:8px;align-items:center}
+.pill{min-height:46px;min-width:46px;padding:0 18px;border-radius:999px;border:1.5px solid currentColor;background:none;cursor:pointer;font:500 14px/1 var(--b);display:inline-flex;align-items:center;gap:10px;color:inherit;transition:background .3s,color .3s}
+.pill.fill{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.burger{display:grid;gap:5px}.burger i{display:block;width:18px;height:2px;background:currentColor;transition:transform .4s}
+#nav.open .burger i:first-child{transform:translateY(3.5px) rotate(45deg)}#nav.open .burger i:last-child{transform:translateY(-3.5px) rotate(-45deg)}
+#menu{position:fixed;inset:0;z-index:90;background:var(--or);color:var(--ink);clip-path:circle(0 at calc(100% - 60px) 40px);transition:clip-path .9s cubic-bezier(.8,0,.2,1);display:flex;flex-direction:column;justify-content:center;padding:100px max(4vw,20px) 40px}
+:root[dir=rtl] #menu{clip-path:circle(0 at 60px 40px)}
+#menu.open{clip-path:circle(150% at 50% 50%)!important}
+#menu ol{list-style:none;margin:0;padding:0;counter-reset:m}
+#menu li{overflow:hidden}
+#menu a{display:flex;align-items:baseline;gap:20px;font:900 clamp(40px,8vw,110px)/1.05 var(--d);letter-spacing:-.03em;transform:translateY(110%);transition:transform .8s cubic-bezier(.2,.8,.1,1),color .3s}
+#menu a::before{counter-increment:m;content:"0" counter(m);font:500 14px var(--b)}
+#menu.open a{transform:none}
+#menu li:nth-child(2) a{transition-delay:.06s}#menu li:nth-child(3) a{transition-delay:.12s}#menu li:nth-child(4) a{transition-delay:.18s}#menu li:nth-child(5) a{transition-delay:.24s}
+#menu a:hover{color:var(--bo)}
+#menu p{margin-top:40px;font:500 14px var(--d)}
+@media(max-width:700px){.pill .tx{display:none}.pill.fill{display:none}}
+</style>
+<nav id="nav" aria-label="Main">
+ <a class="logo" href="#top" dir="ltr" aria-label="Hussain Ayal">H<span class="lx">USSAIN</span><i></i>A<span class="lx">YAL</span></a>
+ <div class="nsec" aria-live="polite"><b id="nnum">01</b><span class="nlab" id="nlab"></span></div>
+ <div class="nr">
+  <button class="pill" id="langBtn" lang="ar">العربية</button>
+  <a class="pill fill" href="#book" data-i="cta2">Send a brief</a>
+  <span class="pr" aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" class="bgc"/><circle cx="20" cy="20" r="18" id="ringP"/></svg><b id="pct">0</b></span>
+  <button class="pill" id="menuBtn" aria-expanded="false" aria-controls="menu"><span class="tx" data-i="menu">Menu</span><span class="burger"><i></i><i></i></span></button>
+ </div>
+</nav>
+<nav id="dots" aria-label="Sections"></nav>
+<div id="menu"><ol><li><a href="#about" data-i="n2">About</a></li><li><a href="#disciplines" data-i="n3">Expertise</a></li><li><a href="#work" data-i="n4">Selected Work</a></li><li><a href="#journey" data-i="n5">Experience</a></li><li><a href="#book" data-i="n6">Contact</a></li></ol><p data-i="role"></p></div>
+
+<!-- ============ HERO ============ -->
+<style>
+.hero{min-height:100svh;display:grid;grid-template-rows:1fr auto;position:relative;overflow:hidden;padding-top:70px}
+.pcw{position:relative;min-height:46svh}#pc{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:crosshair}
+.hint{position:absolute;top:96px;inset-inline-start:max(4vw,20px);font:700 24px/1 var(--h);transform:rotate(-4deg);opacity:.85;display:flex;align-items:center;gap:8px}
+:root[lang=ar] .hint{font-family:var(--b);font-size:16px}
+.hb{display:grid;grid-template-columns:minmax(0,1.2fr) auto minmax(0,1fr);gap:clamp(20px,4vw,60px);align-items:end;padding:0 max(4vw,20px) clamp(28px,4vw,50px)}
+.hl{font:700 clamp(22px,2.4vw,34px)/1.15 var(--d);letter-spacing:-.02em;margin:0 0 18px}
+:root[lang=ar] .hl{line-height:1.6}
+.hl em{font-style:normal;color:var(--ac)}
+.hst{margin:0;max-width:30em;opacity:.85}
+.ring{width:clamp(190px,19vw,290px);aspect-ratio:1;position:relative;justify-self:center}
+.ring img{position:absolute;inset:13%;width:74%;height:74%;object-fit:cover;border-radius:50%;transition:transform .6s cubic-bezier(.2,.8,.1,1)}
+.ring:hover img{transform:scale(1.12) rotate(-6deg)}
+.ring svg{position:absolute;inset:0;width:100%;height:100%;animation:spin 16s linear infinite}
+.ring text{font:700 10.5px var(--d);letter-spacing:.18em;fill:currentColor}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ctas{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:58px;padding:0 26px;border-radius:999px;font:700 15px/1 var(--d);letter-spacing:-.01em;border:2px solid currentColor;transition:transform .4s cubic-bezier(.2,.8,.1,1)}
+.btn.f{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.btn .ar{display:inline-block;transition:transform .4s}.btn:hover .ar{transform:translateX(6px) rotate(-45deg)}
+:root[dir=rtl] .btn .ar{transform:scaleX(-1)}
+@media(max-width:900px){.hb{grid-template-columns:1fr;align-items:start}.ring{justify-self:start;grid-row:1}.ctas{justify-content:flex-start}.pcw{min-height:34svh}}
+</style>
+<header id="top" class="hero" data-bg="co">
+ <h1 class="sr" data-i="who">Hussain Ayal</h1>
+ <div class="pcw"><canvas id="pc" aria-hidden="true"></canvas></div>
+ <p class="hint" data-i="hint" aria-hidden="true">↙ move through my name</p>
+ <div class="hb">
+  <div><p class="hl"><span data-i="h1a">Strategy decides what to say.</span> <em data-i="h1b">Creativity decides how it’s felt.</em></p><p class="hst" data-i="st"></p></div>
+  <div class="ring"><svg viewBox="0 0 200 200" aria-hidden="true"><defs><path id="cp" d="M100,100 m-86,0 a86,86 0 1,1 172,0 a86,86 0 1,1 -172,0"/></defs><text><textPath href="#cp" id="ringT">STRATEGY ✦ IDEAS ✦ CONTENT ✦ SCRIPTS ✦ CAMPAIGNS ✦</textPath></text></svg><img src="face.jpg" alt="Hussain Ayal"></div>
+  <div class="ctas"><a class="btn f mag" href="#work"><span data-i="cta1">See selected work</span></a><a class="btn mag" href="#book"><span data-i="cta2">Send a brief</span><span class="ar">→</span></a></div>
+ </div>
+</header>
+
+<!-- ============ MARQUEE ============ -->
+<style>
+.mq{background:var(--ink);color:var(--bo);padding:26px 0;overflow:hidden;transform:rotate(-2deg) scale(1.04);margin:-10px 0;position:relative;z-index:2}
+.mq div{display:flex;width:max-content;will-change:transform}
+.mq span{font:900 clamp(44px,7vw,110px)/1.05 var(--d);letter-spacing:-.03em;padding-inline:.3em;white-space:nowrap;display:flex;align-items:center;gap:.5em}
+.mq span::after{content:"✺";color:var(--or);font-size:.6em}
+.mq .o span{color:transparent;-webkit-text-stroke:1.5px var(--bo)}
+.mq .o span::after{-webkit-text-stroke:0;color:var(--li)}
+</style>
+<div class="mq" aria-hidden="true"><div id="mq1"></div><div id="mq2" class="o"></div></div>
+
+<!-- ============ ABOUT ============ -->
+<style>
+.slot{font:900 clamp(40px,6.6vw,108px)/1.05 var(--d);letter-spacing:-.03em;margin:0 0 70px}
+:root[lang=ar] .slot{line-height:1.45;letter-spacing:0}
+.sw{display:inline-grid;vertical-align:bottom;overflow:hidden;height:1.05em;color:var(--ac);position:relative}
+:root[lang=ar] .sw{height:1.45em}
+.sw>span{grid-area:1/1;transition:transform .7s cubic-bezier(.7,0,.2,1);white-space:nowrap}
+.sw>span.out{transform:translateY(-110%)}.sw>span.wait{transform:translateY(110%);transition:none}
+.sw.b{color:var(--co);font-style:italic}
+:root[lang=ar] .sw.b{font-style:normal}
+.abg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(40px,6vw,100px);align-items:start}
+.abp p{font-size:clamp(18px,1.5vw,21px);margin:0 0 1.2em;max-width:34em}
+.abp p:first-child{font:700 clamp(22px,2vw,28px)/1.35 var(--d);letter-spacing:-.01em}
+:root[lang=ar] .abp p:first-child{line-height:1.8}
+.quote{background:var(--co);color:var(--bo);padding:clamp(28px,3vw,44px);border-radius:28px;font:700 clamp(22px,2vw,30px)/1.25 var(--d);transform:rotate(2deg);box-shadow:12px 12px 0 var(--ink);margin:0 0 40px;letter-spacing:-.01em}
+:root[lang=ar] .quote{line-height:1.7}
+.quote::before{content:"“";display:block;font-size:3em;line-height:.6;color:var(--or)}
+.stk{display:flex;flex-wrap:wrap;gap:12px}
+.stk span{display:inline-flex;flex-direction:column;padding:14px 20px;border-radius:999px;background:var(--ink);color:var(--bo);font-size:15px;line-height:1.3;transition:transform .4s cubic-bezier(.3,1.6,.5,1)}
+.stk span:nth-child(2){background:var(--or);color:var(--ink);transform:rotate(-3deg)}.stk span:nth-child(3){background:var(--li);color:var(--ink);transform:rotate(2deg)}
+.stk span:hover{transform:scale(1.08) rotate(-4deg)}
+.stk small{font-size:12px;opacity:.7}
+@media(max-width:860px){.abg{grid-template-columns:1fr}}
+</style>
+<section id="about" class="sec" data-bg="bo"><div class="wrap">
+ <span class="tag rv" data-i="n2">About</span>
+ <p class="slot rv" id="slot"></p>
+ <div class="wvw rv"><span class="wvl" data-i="wvL">where it started: a voice</span><div class="wv" id="wv" aria-hidden="true"></div></div>
+ <div class="abg"><div class="abp rv" id="abP"></div><div class="rv"><blockquote class="quote" id="quote"></blockquote><div class="stk" id="facts"></div></div></div>
+</div></section>
+
+<!-- ============ DISCIPLINES: stacking cards ============ -->
+<style>
+.dh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px;margin-bottom:50px}
+.dh p{max-width:26em;margin:0;opacity:.8}
+.cards{position:relative}
+.card{position:sticky;top:calc(90px + var(--i)*22px);min-height:min(78svh,680px);border-radius:36px;padding:clamp(26px,4vw,56px);margin-bottom:6vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,60px);overflow:hidden;transform-origin:top center;box-shadow:0 -20px 50px -30px rgba(0,0,0,.6)}
+.card:nth-child(1){background:var(--co);color:var(--bo)}.card:nth-child(2){background:var(--or);color:var(--ink)}.card:nth-child(3){background:var(--li);color:var(--ink)}.card:nth-child(4){background:var(--bo);color:var(--ink)}.card:nth-child(5){background:#1b1b24;color:var(--bo)}
+.card .num{font:900 clamp(90px,14vw,220px)/.8 var(--d);letter-spacing:-.06em;opacity:.95}
+.card h3{font-size:clamp(32px,3.8vw,60px);margin:22px 0 18px}
+.card p{font-size:clamp(17px,1.4vw,20px);max-width:24em;margin:0}
+.card ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px;align-content:flex-start;align-self:end}
+.card li{padding:12px 18px;border:1.5px solid currentColor;border-radius:999px;font-size:15px;transition:background .3s,color .3s}
+.card li:hover{background:currentColor}.card li:hover span{filter:invert(1)}
+.card .ci{position:relative;z-index:1;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.card ul{position:relative;z-index:1}
+.card .num{display:inline-flex;direction:ltr;line-height:1;height:.82em;overflow:hidden}
+.dg{display:inline-block;height:1em;overflow:hidden}.dg i{display:block;font-style:normal;transition:transform 1.6s cubic-bezier(.2,.8,.1,1) calc(var(--k)*.15s)}.dg b{display:block;height:1em;font-weight:inherit}
+.card.act .dg i{transform:translateY(calc(var(--t)*-1em))}
+.card h3 .w{display:inline-block;opacity:0;transform:translateY(70%) rotate(6deg);transition:transform .9s cubic-bezier(.3,1.4,.5,1) calc(.25s + var(--k)*.08s),opacity .5s calc(.25s + var(--k)*.08s)}
+.card.act h3 .w{opacity:1;transform:none}
+.card p{opacity:0;transform:translateY(20px);transition:opacity .8s .55s,transform .8s .55s cubic-bezier(.2,.8,.2,1)}.card.act p{opacity:1;transform:none}
+.card li{opacity:0;transform:scale(.5) translateY(30px) rotate(-8deg);transition:opacity .4s calc(.6s + var(--k)*.07s),transform .7s cubic-bezier(.3,1.7,.5,1) calc(.6s + var(--k)*.07s),background .3s,color .3s}
+.card.act li{opacity:1;transform:none}
+.card.act li:hover{transform:translateY(-5px) rotate(-4deg) scale(1.05);transition-delay:0s}
+.vz{position:absolute;inset-inline-end:5%;top:7%;width:min(31%,340px);aspect-ratio:1;pointer-events:none;translate:var(--px,0) var(--py,0);transition:translate .6s cubic-bezier(.2,.8,.2,1);opacity:.9}
+.radar .rc{position:absolute;border-radius:50%;border:1.5px solid currentColor;opacity:.35}
+.radar .rx{position:absolute;inset:0;background:linear-gradient(currentColor,currentColor) center/1.5px 100% no-repeat,linear-gradient(currentColor,currentColor) center/100% 1.5px no-repeat;opacity:.2}
+.radar .sw{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,rgba(242,239,232,.55),transparent 22%);animation:spin 3.2s linear infinite}
+.radar b{position:absolute;width:14px;height:14px;margin:-7px;border-radius:50%;background:var(--or);box-shadow:0 0 0 0 rgba(255,91,46,.6);animation:ping 3.2s var(--d) infinite}
+@keyframes ping{0%,70%,100%{transform:scale(.6);box-shadow:0 0 0 0 rgba(255,91,46,.6)}8%{transform:scale(1.3);box-shadow:0 0 0 18px rgba(255,91,46,0)}}
+.burst svg{width:100%;height:100%;overflow:visible}
+.burst .rays line{stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-dasharray:30 200;animation:ray 2.4s calc(var(--k)*.08s) ease-in-out infinite}
+@keyframes ray{0%,100%{stroke-dashoffset:-60;opacity:.2}50%{stroke-dashoffset:0;opacity:.9}}
+.burst .st{fill:var(--ink);transform-origin:100px 100px;animation:spin 9s linear infinite,beat 1.2s ease-in-out infinite}
+@keyframes beat{50%{scale:1.15}}
+.burst i{position:absolute;font-style:normal;font-size:28px;animation:tw 1.8s calc(var(--k)*.35s) ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.1;transform:scale(.4) rotate(0)}50%{opacity:1;transform:scale(1.2) rotate(90deg)}}
+.type{display:flex;flex-direction:column;justify-content:center;gap:9%;padding:8%;background:rgba(255,255,255,.35);border-radius:24px;transform:rotate(-4deg)}
+.type i{display:block;height:6%;border-radius:9px;background:currentColor;width:0;animation:typ 6s calc(var(--k)*.7s) steps(14) infinite}
+.type i:first-child{height:10%;background:var(--co)}
+@keyframes typ{0%{width:0}20%,85%{width:var(--w)}100%{width:0}}
+.type b{position:absolute;inset-inline-end:14%;bottom:14%;width:4px;height:12%;background:var(--or);animation:blink2 .8s steps(1) infinite}
+@keyframes blink2{50%{opacity:0}}
+.film{aspect-ratio:4/3;overflow:hidden;border-radius:18px;background:var(--ink);display:flex;align-items:center;transform:rotate(5deg)}
+.film::before,.film::after{content:"";position:absolute;inset-inline:0;height:10%;z-index:2;background:repeating-linear-gradient(90deg,var(--bo) 0 7%,transparent 7% 12%) center/100% 40% no-repeat,var(--ink)}
+.film::before{top:0}.film::after{bottom:0}
+.fs{display:flex;gap:4%;width:max-content;animation:roll 6s linear infinite;height:70%}
+.fs i{width:clamp(60px,9vw,110px);height:100%;border-radius:6px;background:linear-gradient(160deg,hsl(var(--h) 85% 62%),hsl(calc(var(--h) + 40) 80% 45%))}
+@keyframes roll{to{transform:translateX(-50%)}}
+:root[dir=rtl] .fs{animation-direction:reverse}
+.play{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px;border-radius:50%;background:var(--bo);z-index:3;animation:beat 1.4s ease-in-out infinite}
+.play::after{content:"";position:absolute;left:38%;top:30%;border-style:solid;border-width:13px 0 13px 21px;border-color:transparent transparent transparent var(--ink)}
+.bars{display:flex;align-items:flex-end;gap:5%;padding:6% 4% 0;border-bottom:2px solid currentColor}
+.bars i{flex:1;height:var(--h);background:var(--co);border-radius:10px 10px 0 0;transform-origin:bottom;animation:grow 3.2s calc(var(--k)*.12s) cubic-bezier(.3,1.4,.5,1) infinite}
+.bars i:last-child{background:var(--or)}
+@keyframes grow{0%{transform:scaleY(0)}30%,80%{transform:scaleY(1)}100%{transform:scaleY(0)}}
+.bars svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.bars path{fill:none;stroke:var(--li);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;stroke-dasharray:200;stroke-dashoffset:200;animation:draw2 3.2s ease-in-out infinite}
+@keyframes draw2{0%{stroke-dashoffset:200}40%,80%{stroke-dashoffset:0}100%{stroke-dashoffset:-200}}
+@media(max-width:860px){.card{grid-template-columns:1fr;position:relative;top:auto;min-height:0;padding-top:min(56vw,300px)}.vz{width:min(52vw,260px);top:22px;inset-inline-end:22px}}
+</style>
+<section id="disciplines" class="sec" data-bg="ink"><div class="wrap">
+ <div class="dh rv"><div><span class="tag" data-i="n3">Expertise</span><h2 class="big" data-i="exH">Five disciplines. One way of thinking.</h2></div><p data-i="exP"></p></div>
+ <div class="cards" id="cards"></div>
+</div></section>
+
+<!-- ============ WORK: hover-reveal list ============ -->
+<style>
+.wh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px;margin-bottom:40px}
+.filt{display:flex;flex-wrap:wrap;gap:8px}
+.filt button{min-height:46px;padding:0 18px;border-radius:999px;border:1.5px solid currentColor;background:none;cursor:pointer;font-size:14px;transition:background .3s,color .3s}
+.filt button[aria-pressed=true]{background:var(--ink);color:var(--bo);border-color:var(--ink)}
+.wl{list-style:none;margin:0;padding:0;border-top:2px solid currentColor}
+.wl li{border-bottom:2px solid currentColor;overflow:hidden}
+.wl button{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:grid;grid-template-columns:4em minmax(0,1fr) auto;gap:20px;align-items:center;padding:clamp(20px,2.6vw,36px) 0;position:relative}
+.wl button::before{content:"";position:absolute;inset:0;background:var(--ink);transform:scaleY(0);transform-origin:bottom;transition:transform .55s cubic-bezier(.7,0,.2,1);z-index:0}
+.wl button:hover::before,.wl button:focus-visible::before{transform:scaleY(1);transform-origin:top}
+.wl button>*{position:relative;z-index:1;transition:color .4s,transform .55s cubic-bezier(.2,.8,.1,1)}
+.wl button:hover>*{color:var(--bo)}.wl button:hover h3{transform:translateX(24px)}
+:root[dir=rtl] .wl button:hover h3{transform:translateX(-24px)}
+.wl .no{font:500 14px var(--d);padding-inline-start:10px}
+.wl h3{font-size:clamp(30px,5vw,80px)}
+.wl .mt{display:flex;flex-direction:column;align-items:flex-end;gap:6px;font-size:14px;text-align:end;padding-inline-end:10px}
+.wl .mt b{font-weight:600;display:flex;align-items:center;gap:8px}.wl .mt b::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--sc)}
+.wl .mob{display:none}
+#fc{position:fixed;left:0;top:0;width:300px;aspect-ratio:3/4;z-index:80;pointer-events:none;border-radius:20px;overflow:hidden;opacity:0;scale:.6;transition:opacity .35s,scale .45s cubic-bezier(.3,1.5,.5,1)}
+#fc.on{opacity:1;scale:1}
+.cov{position:relative;width:100%;height:100%;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:22px;color:var(--c2);background:var(--c1)}
+.cov img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cov svg{position:absolute;inset:0;width:100%;height:100%}
+.cov b{position:relative;font:900 clamp(26px,2.4vw,34px)/1 var(--d);letter-spacing:-.03em}
+:root[lang=ar] .cov b{line-height:1.4;letter-spacing:0}
+.cov small{position:relative;font:500 12px/1.4 var(--d)}
+@media(max-width:860px){.wl button{grid-template-columns:minmax(0,1fr);gap:10px}.wl .no{display:none}.wl .mob{display:block;aspect-ratio:16/10;border-radius:18px;overflow:hidden;position:relative;z-index:1}.wl .mt{flex-direction:row;justify-content:space-between;align-items:center;text-align:start;padding:0}#fc{display:none}}
+/* case story */
+.cov.fit img{object-fit:contain;padding:6%;height:66%;inset:0 0 auto}
+.cvh .cov.fit img{height:100%;padding:4%}.cvh .cov.fit b,.cvh .cov.fit small{display:none}
+.st{padding:clamp(30px,5vw,80px) max(4vw,20px) 120px;max-width:1240px;margin:0 auto}
+.sr2{opacity:0;transform:translateY(40px);transition:opacity .9s cubic-bezier(.2,.8,.1,1),transform .9s cubic-bezier(.2,.8,.1,1)}.sr2.in{opacity:1;transform:none}
+.st-h{margin-bottom:60px}.st-k{font:500 13px var(--d);margin:0 0 14px;opacity:.7}
+.st-h h2{font-size:clamp(40px,6.4vw,104px);margin-bottom:26px}
+.st-s{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:clamp(20px,4vw,60px);padding:44px 0;border-top:2px solid var(--ink)}
+.st-s h4{margin:6px 0 0;font:700 14px var(--d);letter-spacing:.02em}
+.st-s p{margin:0 0 1em;font-size:clamp(17px,1.4vw,20px);max-width:40em}
+.st-lead{font:600 clamp(20px,1.9vw,27px)/1.45 var(--b)!important}
+.st-big{font-size:clamp(34px,4vw,64px);margin-bottom:20px;color:var(--co)}
+.st-msg{margin:30px 0 60px;padding:clamp(30px,5vw,70px);border-radius:36px;background:var(--co);color:var(--bo);position:relative;overflow:hidden}
+.st-msg small,.st-pos small{font:500 13px var(--d);opacity:.75}
+.st-msg b{display:block;font:900 clamp(36px,6vw,96px)/1 var(--d);letter-spacing:-.04em;margin:16px 0 30px}
+:root[lang=ar] .st-msg b,:root[lang=ar] .st-pos b{line-height:1.4;letter-spacing:0}
+.st-msg p{margin:0 0 14px;font:700 24px var(--h)}:root[lang=ar] .st-msg p{font:600 15px var(--b)}
+.st-msg ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:12px}
+.st-msg li{padding:14px 22px;border-radius:999px;background:var(--bo);color:var(--ink);font:700 clamp(16px,1.5vw,20px) var(--d);opacity:0;transform:scale(.6) rotate(-6deg);transition:opacity .4s calc(.5s + var(--k)*.25s),transform .7s cubic-bezier(.3,1.7,.5,1) calc(.5s + var(--k)*.25s)}
+.st-msg li:nth-child(2){background:var(--or)}.st-msg li:nth-child(3){background:var(--li)}
+.st-msg.in li{opacity:1;transform:rotate(calc((var(--k) - 1)*3deg))}
+.st-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.st-steps div{padding:26px;border-radius:26px;background:var(--li);opacity:0;transform:translateY(40px);transition:opacity .5s calc(var(--k)*.15s),transform .8s cubic-bezier(.3,1.5,.5,1) calc(var(--k)*.15s)}
+.st-steps.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.st-steps div:nth-child(4){background:#2234FF;color:#F2EFE8}.st-steps div:nth-child(2){background:var(--or)}.st-steps div:nth-child(3){background:var(--ink);color:var(--bo)}
+.in .st-steps div{opacity:1;transform:none}
+.st-steps span{font:900 44px/1 var(--d);letter-spacing:-.04em}.st-steps b{display:block;font:900 24px var(--d);margin:16px 0 10px}.st-steps p{font-size:16px!important;margin:0!important}
+.st-role{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.st-role li{padding:12px 18px;border:2px solid var(--ink);border-radius:999px;font-size:15px;opacity:0;transform:translateY(20px);transition:opacity .4s calc(var(--k)*.06s),transform .6s cubic-bezier(.3,1.6,.5,1) calc(var(--k)*.06s),background .3s}
+.in .st-role li{opacity:1;transform:none}.st-role li:hover{background:var(--or)}
+.st-pos{margin:20px 0;padding:clamp(30px,5vw,70px);border-radius:36px;background:var(--ink);color:var(--bo);text-align:center}
+.st-pos b{display:block;font:900 clamp(30px,4.6vw,70px)/1.05 var(--d);letter-spacing:-.03em;margin:16px auto 20px;max-width:14em;color:var(--or)}
+.st-pos p{max-width:34em;margin:0 auto;opacity:.85}
+.sb-t{font:600 clamp(18px,2vw,24px)/1.3 var(--d);margin:0 0 18px}
+.sb-l p{margin:0 0 10px;padding-inline-start:14px;border-inline-start:3px solid var(--o,#FF5B2E);opacity:0;transform:translateX(-14px);transition:.6s calc(var(--k)*.18s + .2s)}
+[dir=rtl] .sb-l p{transform:translateX(14px)}
+.sb-f{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:26px;padding:16px 12px;background:#0B0B0F;border-radius:18px;position:relative}
+.sb-f::before,.sb-f::after{content:"";position:absolute;inset-inline:12px;height:6px;background:repeating-linear-gradient(90deg,#F2EFE8 0 10px,transparent 10px 22px);opacity:.35}
+.sb-f::before{top:5px}.sb-f::after{bottom:5px}
+.sb-f figure{margin:0;color:#F2EFE8;opacity:0;transform:translateY(30px) rotate(-2deg);transition:.8s cubic-bezier(.2,.7,.1,1) calc(var(--k)*.15s + .3s)}
+.sb-f figure>div{position:relative;overflow:hidden;border-radius:8px;aspect-ratio:567/317}
+.sb-f img{display:block;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.1);transition:filter 1.2s calc(var(--k)*.15s + .9s),transform .8s}
+.sb-f span{position:absolute;top:6px;inset-inline-start:6px;z-index:1;font:700 11px var(--d);background:#FF5B2E;color:#0B0B0F;padding:2px 7px;border-radius:99px}
+.sb-f figcaption{font:500 12px/1.4 var(--d);padding-top:8px}.sb-f small{display:block;opacity:.5;font-size:10px;letter-spacing:.06em;text-transform:uppercase}
+.in .sb-l p{opacity:1;transform:none}.in .sb-f figure{opacity:1;transform:none}.in .sb-f img{filter:none}.sb-f figure:hover img{transform:scale(1.07)}
+@media(max-width:700px){.sb-f{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){.sb-l p,.sb-f figure{opacity:1;transform:none}.sb-f img{filter:none}}
+.st-gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.st-gal figure{margin:0;grid-column:span 1}.st-gal .wide,.st-gal .pano{grid-column:span 4}.st-gal .pano>div{aspect-ratio:2576/1093}.st-gal .land{grid-column:span 2}
+.st-gal figure>div{overflow:hidden;border-radius:18px;background:#111;clip-path:inset(100% 0 0 0 round 18px);transition:clip-path 1.1s cubic-bezier(.7,0,.2,1) calc(var(--k)*.14s)}
+.st-gal img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.25);transition:transform 1.6s cubic-bezier(.2,.7,.1,1) calc(var(--k)*.14s)}
+.st-gal .wide>div{aspect-ratio:1440/764}.st-gal .land>div{aspect-ratio:3/2}.st-gal .tall>div{aspect-ratio:3/4}.st-gal .tall img{object-position:50% 30%}
+.st-gal figcaption{font:500 12px var(--d);opacity:0;transform:translateY(8px);padding-top:10px;transition:.6s calc(var(--k)*.14s + .6s)}
+.in .st-gal figure>div{clip-path:inset(0 0 0 0 round 18px)}.in .st-gal img{transform:scale(1)}.in .st-gal figcaption{opacity:.7;transform:none}
+.st-gal figure:hover img{transform:scale(1.06);transition-duration:.8s;transition-delay:0s}
+@media(max-width:700px){.st-gal{grid-template-columns:1fr 1fr;gap:10px}.st-gal .wide,.st-gal .pano,.st-gal .land{grid-column:span 2}}
+@media(prefers-reduced-motion:reduce){.st-gal figure>div{clip-path:none}.st-gal img{transform:none}.st-gal figcaption{opacity:.7;transform:none}}
+.st-dl{margin:0;display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr)}
+.st-dl dt,.st-dl dd{margin:0;padding:14px 0;border-bottom:1px solid rgba(11,11,15,.15)}.st-dl dt{font:500 13px var(--d)}
+@media(max-width:760px){.st-s{grid-template-columns:1fr}.st-steps,.st-steps.n4{grid-template-columns:1fr}.st-dl{grid-template-columns:1fr}.st-dl dt{border:0;padding-bottom:0}}
+/* case overlay */
+dialog{border:0;padding:0;margin:0;width:100vw;max-width:100vw;height:100svh;max-height:100svh;background:var(--bo);color:var(--ink)}
+dialog[open]{animation:dlg .8s cubic-bezier(.8,0,.2,1)}dialog.nofx[open]{animation:none}@keyframes dlg{from{transform:translateY(100%)}}
+dialog::backdrop{background:rgba(11,11,15,.6)}
+.cvw{height:100%;overflow:auto}
+.cvh{height:62svh;position:relative}
+.cvh .cov{border-radius:0;padding:max(4vw,20px)}.cvh .cov b{font-size:clamp(44px,8vw,130px);max-width:12em}
+.cvbar{position:fixed;top:18px;inset-inline-end:18px;display:flex;gap:8px;z-index:5}
+.cvbar button{width:54px;height:54px;border-radius:50%;border:0;background:var(--ink);color:var(--bo);cursor:pointer;font-size:20px;transition:transform .3s}
+.cvbar button:hover{transform:scale(1.1) rotate(-8deg)}
+:root[dir=rtl] .cvbar .ar{transform:scaleX(-1)}
+.cvd{padding:clamp(40px,5vw,80px) max(4vw,20px) 100px;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(30px,5vw,80px)}
+.cvd .lead{font:700 clamp(22px,2.2vw,32px)/1.3 var(--d);margin:0 0 24px}
+.chips2{display:flex;flex-wrap:wrap;gap:8px}.chips2 span{padding:9px 16px;border-radius:999px;background:var(--ink);color:var(--bo);font-size:14px}.chips2 span:nth-child(2){background:var(--or);color:var(--ink)}.chips2 span:nth-child(3){background:var(--li);color:var(--ink)}
+.cvd dl{margin:0;display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);border-top:2px solid var(--ink)}
+.cvd dt,.cvd dd{margin:0;padding:18px 0;border-bottom:1px solid rgba(11,11,15,.15)}
+.cvd dt{font:500 13px var(--d)}.cvd dd.todo{opacity:.55;font-style:italic}
+.g3{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.ph{aspect-ratio:4/3;border-radius:20px;border:2px dashed rgba(11,11,15,.35);display:grid;place-items:center;text-align:center;padding:16px;font:700 22px/1.1 var(--h)}
+.ph img{width:100%;height:100%;object-fit:cover;border-radius:18px}
+:root[lang=ar] .ph{font:500 15px var(--b)}
+@media(max-width:860px){.cvd{grid-template-columns:1fr}.cvd dl{grid-template-columns:1fr}.cvd dt{border:0;padding-bottom:0}.g3{grid-template-columns:1fr 1fr}.cvh{height:48svh}}
+</style>
+<section id="work" class="sec" data-bg="bo"><div class="wrap">
+ <div class="wh rv"><div><span class="tag" data-i="n4">Selected Work</span><h2 class="big" data-i="wkH">Selected work</h2></div><div class="filt" id="filt" role="group" style="display:none"></div></div>
+ <ul class="wl rv" id="wl"></ul>
+ </div></section>
+<div id="fc" aria-hidden="true"></div>
+<dialog id="dlg" aria-labelledby="dlgT"><div class="cvbar"><button id="prev" class="ar" aria-label="Previous">←</button><button id="next" class="ar" aria-label="Next">→</button><button id="close" aria-label="Close">×</button></div><div class="cvw" id="cvw"></div></dialog>
+
+<!-- ============ CLIENTS ============ -->
+<style>
+#clients{overflow:hidden}
+.ch{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px;margin-bottom:56px}
+.cnt{display:flex;align-items:baseline;gap:14px}
+.cnt b{font:900 clamp(80px,11vw,170px)/.8 var(--d);letter-spacing:-.06em;color:var(--ac)}
+.cnt span{font:700 24px/1.1 var(--h);max-width:7em}:root[lang=ar] .cnt span{font:500 15px var(--b)}
+.lrow{display:flex;width:max-content;gap:clamp(50px,6vw,100px);align-items:center;padding:24px 0;will-change:transform}
+.lrow+.lrow{border-top:1.5px solid color-mix(in srgb,var(--fg) 15%,transparent)}
+.lt{flex:none;align-self:center;font:800 clamp(17px,1.8vw,26px)/1 var(--d);letter-spacing:-.02em;color:var(--fg);opacity:.85;white-space:nowrap;transition:color .3s,opacity .3s,transform .5s cubic-bezier(.3,1.6,.5,1)}:root[lang=ar] .lt{letter-spacing:0}.lrows:hover .lt{opacity:.4}.lrows .lt:hover{opacity:1;color:var(--ac);transform:scale(1.1) rotate(-3deg)}#lgrid .lt{white-space:normal;text-align:center;font-size:clamp(15px,1.6vw,20px)}
+.lg{height:clamp(46px,5vw,72px);aspect-ratio:var(--r);flex:none;background:var(--fg);-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat;transition:background .3s,transform .5s cubic-bezier(.3,1.6,.5,1),opacity .3s;opacity:.85}
+.lrows:hover .lg{opacity:.4}.lrows .lg:hover{opacity:1;background:var(--ac);transform:scale(1.25) rotate(-4deg)}
+.lgrid{display:none}
+@media (prefers-reduced-motion:reduce){.lrows{display:none}.lgrid{display:flex;flex-wrap:wrap;gap:40px;justify-content:center}}
+</style>
+<section id="clients" class="sec" data-bg="ink"><div class="wrap">
+ <div class="ch rv"><div><span class="tag" data-i="cliT">Clients</span><h2 class="big" data-i="cliH">Brands I’ve worked with.</h2></div><div class="cnt"><b id="cliN">0</b><span data-i="cliS">brands & clients</span></div></div>
+</div>
+<div class="lrows rv" id="lrows"><div class="lrow" id="lr1"></div><div class="lrow" id="lr2"></div></div>
+<div class="wrap"><div class="lgrid" id="lgrid"></div></div>
+</section>
+
+<!-- ============ PROCESS: brief → message slider ============ -->
+<style>
+.pg{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(30px,5vw,80px);align-items:start;margin-bottom:56px}
+.stage{min-height:clamp(260px,30vw,360px);display:flex;flex-direction:column;justify-content:flex-end;gap:14px}
+.stage .old{font-size:17px;text-decoration:line-through;text-decoration-thickness:2px;opacity:.55;margin:0}
+.stage .now{font:900 clamp(34px,4.6vw,72px)/1.02 var(--d);letter-spacing:-.03em;margin:0}
+:root[lang=ar] .stage .now{line-height:1.45;letter-spacing:0}
+.stage .nt{font:700 26px/1.2 var(--h);margin:0;display:flex;gap:10px;align-items:center}
+:root[lang=ar] .stage .nt{font:500 16px var(--b)}
+.stage .nt::before{content:"↳";font-family:var(--b)}
+.sl{position:relative;padding:30px 0 10px}
+#rng{-webkit-appearance:none;appearance:none;width:100%;height:10px;border-radius:999px;background:linear-gradient(90deg,var(--ink) var(--p,0%),rgba(11,11,15,.2) var(--p,0%));outline:none;cursor:pointer}
+:root[dir=rtl] #rng{background:linear-gradient(270deg,var(--ink) var(--p,0%),rgba(11,11,15,.2) var(--p,0%))}
+#rng::-webkit-slider-thumb{-webkit-appearance:none;width:64px;height:64px;border-radius:50%;background:var(--ink);border:6px solid var(--or);box-shadow:0 10px 20px rgba(0,0,0,.3);transition:transform .3s}
+#rng::-moz-range-thumb{width:52px;height:52px;border-radius:50%;background:var(--ink);border:6px solid var(--or)}
+#rng:active::-webkit-slider-thumb{transform:scale(1.15)}
+#rng:focus-visible::-webkit-slider-thumb{outline:3px solid var(--bo)}
+.ticks{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin-top:16px}
+.ticks button{all:unset;cursor:pointer;font:700 clamp(12px,1.2vw,15px)/1.2 var(--d);opacity:.45;transition:opacity .3s,transform .3s;padding:8px 0;min-height:44px;text-align:center}
+.ticks button:first-child{text-align:start}.ticks button:last-child{text-align:end}
+.ticks button.on{opacity:1;transform:translateY(-4px)}
+.ends{display:flex;justify-content:space-between;font:700 28px/1 var(--h);margin-bottom:6px}
+:root[lang=ar] .ends{font:600 15px var(--b)}
+@media(max-width:860px){.pg{grid-template-columns:1fr}.ticks span{display:none}.ticks button{font-size:11px}}
+</style>
+<section id="process" class="sec" data-bg="or"><div class="wrap">
+ <div class="pg">
+  <div class="rv"><span class="tag" data-i="prE">The method</span><h2 class="big" data-i="prH">Six moves from brief to message.</h2><p data-i="prDrag" style="font:700 26px var(--h);margin:22px 0 0">Drag the dial →</p></div>
+  <div class="stage rv" id="stage" aria-live="polite"></div>
+ </div>
+ <div class="sl rv"><div class="ends"><span data-i="eA">brief</span><span data-i="eB">message</span></div><input type="range" id="rng" min="0" max="5" step="1" value="0" aria-label="Process step"><div class="ticks" id="ticks"></div></div>
+ <p class="note" data-i="prNote"></p>
+</div></section>
+
+<!-- ============ POLAROID TABLE ============ -->
+<style>
+.th{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px;margin-bottom:30px}
+.table{position:relative;height:clamp(640px,62vw,840px);border-radius:40px;background:rgba(11,11,15,.06);border:2px dashed rgba(11,11,15,.25);touch-action:none}
+.pol{position:absolute;width:clamp(180px,17vw,240px);background:#fff;color:var(--ink);padding:12px 12px 16px;box-shadow:0 18px 30px -12px rgba(0,0,0,.35);cursor:grab;user-select:none;transition:box-shadow .3s,scale .3s;rotate:var(--r)}
+.pol.drag{cursor:grabbing;scale:1.06;box-shadow:0 40px 60px -20px rgba(0,0,0,.45)}
+.pol .im{aspect-ratio:1;background:#e7e3ec;display:grid;place-items:center;overflow:hidden;text-align:center;padding:10px;font:700 20px/1.1 var(--h);color:#7d76a6}
+:root[lang=ar] .pol .im{font:500 13px var(--b)}
+.pol .im img{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.pol p{margin:10px 2px 0;font:700 22px/1.1 var(--h)}.pol small{display:block;margin:4px 2px 0;font:13px/1.35 var(--b);color:#555}
+:root[lang=ar] .pol p{font:600 14px/1.5 var(--b)}
+.pol .tp{position:absolute;top:-12px;left:50%;width:80px;height:24px;margin-left:-40px;background:rgba(255,91,46,.75);rotate:-4deg}
+@media(max-width:700px){.table{height:auto;display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:18px;border-radius:24px;touch-action:auto}.pol{position:relative;width:auto;left:auto!important;top:auto!important;cursor:default}}
+</style>
+<section id="reels" class="sec" data-bg="li"><div class="wrap">
+ <div class="th rv"><div><span class="tag" data-i="rE">B-roll</span><h2 class="big" data-i="gH">Where the ideas get made.</h2></div><p style="font:700 28px/1 var(--h);margin:0" data-i="drag">grab one & move it around ✋</p></div>
+ <div class="table rv" id="table"></div>
+ <p class="note" data-i="gNote3"></p>
+</div></section>
+
+<!-- ============ INDUSTRIES + JOURNEY ============ -->
+<style>
+.inds{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 clamp(80px,10vw,150px);padding:0;list-style:none}
+.inds li{font:700 clamp(18px,2.2vw,30px)/1 var(--d);padding:18px 28px;border-radius:999px;background:var(--c);color:var(--t);opacity:0;transform:translateY(-200px) rotate(var(--r))}
+.inds.in li{animation:drop 1.1s calc(var(--i)*90ms) cubic-bezier(.3,1.5,.6,1) forwards}
+@keyframes drop{to{opacity:1;transform:translateY(0) rotate(var(--r))}}
+.inds li:hover{animation:wob .6s}@keyframes wob{30%{rotate:-6deg}60%{rotate:5deg}}
+.jr{list-style:none;margin:40px 0 0;padding:0;border-top:2px solid currentColor}
+.jr li{border-bottom:2px solid currentColor;position:relative;overflow:hidden}
+.jr li::before{content:"";position:absolute;inset:0;background:var(--or);transform:translateX(-101%);transition:transform .6s cubic-bezier(.7,0,.2,1)}
+:root[dir=rtl] .jr li::before{transform:translateX(101%)}
+.jr li:hover::before{transform:none}
+.jr .row{position:relative;display:grid;grid-template-columns:4em 9em minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:baseline;padding:28px 10px;transition:color .4s}
+.jr li:hover .row{color:var(--ink)}
+.jr .n{font:900 18px var(--d)}.jr .yr{font-size:13px;opacity:.7}
+.jr h3{font-size:clamp(22px,2.4vw,36px);letter-spacing:-.02em}
+.jr p{margin:0;opacity:.85}
+@media(max-width:860px){.jr .row{grid-template-columns:3em minmax(0,1fr);gap:8px 14px}.jr .yr,.jr h3,.jr p{grid-column:2}}
+</style>
+<section id="journey" class="sec" data-bg="ink"><div class="wrap">
+ <ul class="inds" id="inds"></ul>
+ <span class="tag rv" data-i="n5">Experience</span>
+ <h2 class="big rv" data-i="jH">How the range was built.</h2>
+ <ol class="jr" id="tl"></ol>
+ <h3 class="wk-h rv" id="wkH">Where I’ve worked</h3>
+ <ul class="wk" id="roles"></ul>
+ <p class="note" data-i="jNote"></p>
+</div></section>
+
+<style>
+.wk-h{font:900 clamp(28px,3.4vw,52px)/1.1 var(--d);letter-spacing:-.03em;margin:clamp(60px,8vw,110px) 0 28px}:root[lang=ar] .wk-h{letter-spacing:0;line-height:1.4}
+.wk{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;perspective:1200px}
+.wk li{position:relative;padding:26px;border-radius:26px;border:2px solid rgba(242,239,232,.18);background:rgba(242,239,232,.04);display:flex;flex-direction:column;gap:6px;opacity:0;transform:translateY(60px) rotateX(18deg);transition:opacity .6s calc(var(--k)*.1s),transform .9s cubic-bezier(.2,1.3,.4,1) calc(var(--k)*.1s),border-color .3s,background .3s}
+.wk.in li{opacity:1;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.wk.in li:hover{border-color:var(--ac);background:rgba(242,239,232,.08);transition:transform .2s,border-color .3s,background .3s}
+.wk-l{display:flex;justify-content:space-between;align-items:flex-start;height:64px;margin-bottom:14px}
+.wk .lg{height:60px;opacity:1}.wk li:hover .lg{background:var(--ac);transform:rotate(-6deg) scale(1.08)}
+.wk-m{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:var(--fg);color:var(--bg);font:900 30px var(--d);transition:background .3s,transform .5s cubic-bezier(.3,1.6,.5,1)}.wk li:hover .wk-m{background:var(--ac);transform:rotate(-12deg)}
+.wk .n{font:700 13px var(--d);opacity:.5}
+.wk h3{font:800 clamp(19px,1.6vw,23px)/1.25 var(--d);margin:0}
+.wk-c{font:600 14px var(--d);color:var(--ac);margin:0}
+.wk p{margin:0;font-size:15px;line-height:1.55;opacity:.8}.wk p.wk-c{opacity:1}
+.wk-s{margin-top:auto;padding-top:16px;display:flex;align-items:baseline;gap:10px}.wk-s b{font:900 44px/1 var(--d);letter-spacing:-.04em;color:var(--ac)}.wk-s span{font-size:13px;opacity:.7}
+@media(max-width:960px){.wk{grid-template-columns:1fr 1fr}}@media(max-width:620px){.wk{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.wk li{opacity:1;transform:none}}
+</style>
+<!-- ============ BOOK ============ -->
+<style>
+.bkw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,5vw,90px);align-items:start}
+.wave{font:900 clamp(50px,7.4vw,124px)/.98 var(--d);letter-spacing:-.04em;margin:0 0 30px}
+:root[lang=ar] .wave{line-height:1.4;letter-spacing:0}
+.wave span{display:inline-block;transition:transform .35s cubic-bezier(.3,1.8,.5,1),color .3s}
+.wave span:hover{transform:translateY(-.18em) rotate(-8deg);color:var(--or)}
+.wave em{font-style:normal;color:var(--or)}
+.links{list-style:none;margin:30px 0 0;padding:0}
+.links a{display:flex;justify-content:space-between;gap:12px;padding:16px 0;border-bottom:2px solid rgba(242,239,232,.3);min-height:44px}
+.links a:hover b{color:var(--or)}
+.bk{background:var(--bo);color:var(--ink);border-radius:36px;padding:clamp(24px,3.4vw,48px);min-height:520px;display:flex;flex-direction:column;box-shadow:16px 16px 0 var(--ink);transform:rotate(-1deg);position:relative;transform-origin:center}
+.bf-top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.bk h3{font-size:clamp(28px,2.8vw,42px);letter-spacing:-.03em}
+.meter{display:flex;gap:5px}.meter i{width:14px;height:14px;border-radius:50%;border:2px solid var(--ink);transition:background .3s,transform .4s cubic-bezier(.3,1.8,.5,1)}.meter i.on{background:var(--or);border-color:var(--or);transform:scale(1.2)}
+.bhint{font:700 24px/1.2 var(--h);margin:8px 0 26px;opacity:.75}:root[lang=ar] .bhint{font:500 15px/1.6 var(--b)}
+.mad{font:700 clamp(21px,2.1vw,30px)/2 var(--d);letter-spacing:-.02em;margin:0}
+:root[lang=ar] .mad{line-height:2.3;letter-spacing:0;font-weight:600}
+.bl{font:inherit;color:var(--co);background:rgba(34,52,255,.07);border:0;border-bottom:3px solid var(--co);border-radius:10px 10px 0 0;padding:0 .3em;min-height:44px;vertical-align:baseline;max-width:100%;transition:background .3s,color .3s,width .25s;-webkit-appearance:none;appearance:none;cursor:pointer}
+.bl::placeholder{color:rgba(34,52,255,.45)}
+.bl:focus{outline:0;background:rgba(34,52,255,.14)}
+.bl.ok{color:var(--ink);background:var(--li);border-bottom-color:var(--ink);animation:pop .45s cubic-bezier(.3,1.8,.5,1)}
+select.bl{padding-inline-end:1.1em;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-size:.3em .3em;background-repeat:no-repeat;background-position:calc(100% - .55em) 55%,calc(100% - .25em) 55%}
+:root[dir=rtl] select.bl{padding-inline:.3em 1.1em;background-position:.25em 55%,.55em 55%}
+select.bl option{font:16px var(--b);color:var(--ink)}
+@keyframes pop{40%{transform:scale(1.05) rotate(-1deg)}}
+.bk-nav{display:flex;justify-content:space-between;gap:10px;margin-top:auto;padding-top:26px;flex-wrap:wrap}
+.ghostb{min-height:54px;padding:0 22px;border-radius:999px;border:2px solid var(--ink);background:none;cursor:pointer;font-weight:600}
+.send{min-height:58px;padding:0 30px;border-radius:999px;border:0;background:var(--ink);color:var(--bo);font:700 16px var(--d);cursor:pointer;transition:transform .3s cubic-bezier(.3,1.8,.5,1),background .3s}
+.send:hover{transform:scale(1.06) rotate(-2deg);background:var(--or);color:var(--ink)}
+#msg{font-size:14px;min-height:1.4em;margin:14px 0 0;color:var(--or);font-weight:700}
+.bk.shake{animation:shake .5s}@keyframes shake{20%,60%{translate:-10px 0}40%,80%{translate:10px 0}}
+.bk.folding{animation:fold 1.5s cubic-bezier(.7,0,.3,1) forwards}
+@keyframes fold{0%{transform:rotate(-1deg)}25%{transform:rotate(0) scaleY(.5) skewX(-10deg);border-radius:12px}45%{transform:scale(.35,.2) rotate(-18deg);opacity:1}100%{transform:translate(70vw,-90vh) scale(.05) rotate(-40deg);opacity:0}}
+:root[dir=rtl] .bk.folding{animation-name:foldR}@keyframes foldR{0%{transform:rotate(-1deg)}25%{transform:rotate(0) scaleY(.5) skewX(10deg);border-radius:12px}45%{transform:scale(.35,.2) rotate(18deg)}100%{transform:translate(-70vw,-90vh) scale(.05) rotate(40deg);opacity:0}}
+.plane{position:absolute;left:50%;top:50%;font-size:140px;line-height:1;translate:-50% -50%;color:var(--or);animation:pl 1.2s .3s both;pointer-events:none}
+@keyframes pl{from{opacity:0;scale:.3}to{opacity:1;scale:1.4}}
+.bk.unfold{animation:unf .9s cubic-bezier(.3,1.4,.5,1)}@keyframes unf{from{transform:translateY(80px) rotate(4deg) scale(.9);opacity:0}}
+.landed h3{margin-top:6px}.plane-done{font-size:56px;line-height:1;color:var(--or);animation:hover 2.4s ease-in-out infinite}
+@keyframes hover{50%{transform:translate(8px,-8px) rotate(-6deg)}}
+.sum{margin:0;padding:22px 24px;border-radius:22px;background:var(--li);font:600 18px/1.6 var(--b)}
+.pane{animation:pane .6s cubic-bezier(.3,1.3,.5,1) both;flex:1;display:flex;flex-direction:column}@keyframes pane{from{opacity:0;transform:translateY(30px) scale(.97)}}
+@media(max-width:960px){.bkw{grid-template-columns:1fr}.bk{transform:none;box-shadow:8px 8px 0 var(--ink)}}
+.sample{font-size:13px;opacity:.7}
+@media(max-width:960px){.bkw{grid-template-columns:1fr}.bk{transform:none;box-shadow:8px 8px 0 var(--ink)}}
+@media(max-width:520px){.bk-f{grid-template-columns:1fr}.row{grid-template-columns:4.4em repeat(4,minmax(0,1fr));gap:6px}}
+</style>
+<section id="book" class="sec" data-bg="co"><div class="wrap bkw">
+ <div class="rv"><span class="tag" data-i="n6">Contact</span><h2 class="wave" id="wave"></h2><p style="font-size:20px;max-width:24em" data-i="ctP"></p><ul class="links" id="links"></ul><p class="sample" id="noLinks" hidden data-i="ctSoon"></p></div>
+ <div class="bk rv" id="bk" aria-live="polite"></div>
+</div></section>
+
+<!-- ============ FOOTER ============ -->
+<style>
+footer{padding:80px max(4vw,20px) 30px;overflow:hidden}
+.fn{font:900 clamp(56px,13.6vw,240px)/.85 var(--d);letter-spacing:-.06em;white-space:nowrap;display:flex;flex-wrap:wrap;gap:0 .2em}
+:root[lang=ar] .fn{letter-spacing:0;line-height:1.3}
+.fn span{display:inline-block;transition:transform .5s cubic-bezier(.3,1.8,.5,1)}
+.fn span:hover{transform:translateY(-.15em) rotate(var(--r))}
+.frow{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:40px;padding-top:24px;border-top:2px solid currentColor;font:500 14px var(--d)}
+#cur{position:fixed;left:0;top:0;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:var(--fg);pointer-events:none;z-index:400;transition:width .35s cubic-bezier(.3,1.5,.5,1),height .35s cubic-bezier(.3,1.5,.5,1),margin .35s cubic-bezier(.3,1.5,.5,1);display:grid;place-items:center;font:700 11px var(--d);color:#000}
+#cur.big{width:86px;height:86px;margin:-43px 0 0 -43px;background:var(--ac);color:var(--bg)}
+#nav.open{color:var(--ink)}
+/* transitions */
+.tw{position:fixed;inset:0;z-index:500;display:flex;pointer-events:none}
+.tw .p{flex:1;margin-inline-end:-1px}
+.tw.t-stripes .p{transform:translateY(101%)}
+.tw .full{position:absolute;inset:0;clip-path:circle(0)}
+.tw.t-tunnel .full{clip-path:inset(50%)}.tw.t-lift .full{clip-path:none;transform:translateY(101%)}
+.tw .half{position:absolute;inset-inline:0;height:50.5%}.tw .half.t{top:0;transform:translateY(-101%)}.tw .half.b{bottom:0;transform:translateY(101%)}
+.tw.t-tiles{display:grid}.tw .tl{transform:scale(0);margin:0}
+.tw .bl{transform:translateX(-101%);margin:0 0 -1px}
+.tw .pln{position:absolute;left:0;top:0;font-size:110px;color:#F2EFE8;z-index:2;line-height:1}
+.twl{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:20px}
+.twl small{font:500 14px var(--d);opacity:0;transition:opacity .3s}
+.twl b{font:900 clamp(44px,9vw,150px)/1 var(--d);letter-spacing:-.04em;display:flex;flex-wrap:wrap;justify-content:center}
+:root[lang=ar] .twl b{letter-spacing:0;line-height:1.3}
+.twl b span{display:inline-block;opacity:0;transform:translateY(60%) rotate(10deg)}
+.tw.lab small{opacity:.8}.tw.lab b span{animation:twIn .5s cubic-bezier(.3,1.6,.5,1) forwards}
+.tw.out .twl{animation:twOut .35s forwards}
+@keyframes twIn{to{opacity:1;transform:none}}@keyframes twOut{to{opacity:0;transform:translateY(-40px)}}
+.bloom{position:fixed;inset:0;z-index:-1;pointer-events:none}
+.zoom{position:fixed;z-index:450;overflow:hidden;pointer-events:none;box-shadow:0 40px 80px -30px rgba(0,0,0,.5)}
+.zoom .cov{border-radius:0}
+.scene>.wrap{transition:transform 1.1s cubic-bezier(.2,.8,.1,1),opacity .9s ease;transform:translateY(48px);opacity:.35}
+.scene.scene-in>.wrap{transform:none;opacity:1}
+/* playground */
+.cf{position:fixed;z-index:450;pointer-events:none;font:900 15px/1 var(--d);padding:9px 14px;border-radius:999px;white-space:nowrap;box-shadow:0 8px 18px -8px rgba(0,0,0,.4)}
+body.quake{animation:quake .6s}@keyframes quake{20%,60%{translate:-8px 4px}40%,80%{translate:8px -4px}}
+.kin .wd{display:inline-block;white-space:nowrap}
+.kin .lt{display:inline-block;opacity:0;transform:translateY(.7em) rotate(12deg);transition:transform .8s cubic-bezier(.3,1.5,.5,1) calc(var(--i)*28ms),opacity .5s calc(var(--i)*28ms),color .3s}
+.kin.go .lt{opacity:1;transform:none}
+.kin.ready .lt{transition:transform .35s cubic-bezier(.3,1.6,.5,1),color .3s,opacity 0s}
+.wvw{display:flex;align-items:center;gap:20px;margin:-30px 0 60px}
+.wvl{font:700 24px/1.1 var(--h);white-space:nowrap;transform:rotate(-4deg);color:var(--co)}
+:root[lang=ar] .wvl{font:600 14px var(--b)}
+.wv{flex:1;height:70px;display:flex;align-items:center;gap:3px}
+.wv i{flex:1;height:100%;border-radius:9px;background:var(--co);transform:scaleY(.1);transform-origin:center}
+.wv i:nth-child(7n){background:var(--or)}
+.eyesw{display:flex;align-items:center;gap:10px;margin-bottom:30px}
+.eye{width:54px;height:54px;border-radius:50%;background:var(--bo);border:3px solid var(--ink);display:grid;place-items:center;animation:blink 4.5s infinite}
+.eye b{width:20px;height:20px;border-radius:50%;background:var(--ink);transition:transform .12s}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
+.eyl{font:700 26px/1 var(--h);margin-inline-start:10px}:root[lang=ar] .eyl{font:600 15px var(--b)}
+#trail{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:380}
+#nudge{position:fixed;bottom:22px;inset-inline-start:22px;z-index:300;background:var(--ink);color:var(--bo);padding:14px 20px;border-radius:18px 18px 18px 4px;font:700 22px/1.2 var(--h);transform:translateY(140%) rotate(-4deg);transition:transform .7s cubic-bezier(.3,1.5,.5,1);max-width:80vw}
+:root[lang=ar] #nudge{font:600 15px var(--b)}
+#nudge.on{transform:none}
+.wl h3,.jr h3,.card .num,.tag,.inds{rotate:var(--jl,0deg);transition:rotate .2s}
+.wl li{animation:rowIn .7s calc(var(--n,0)*70ms) cubic-bezier(.3,1.3,.5,1) both}@keyframes rowIn{from{opacity:0;transform:translateY(40px) rotateX(-40deg)}}
+.mq span{transition:color .3s,transform .4s cubic-bezier(.3,1.6,.5,1)}.mq span:hover{color:var(--or);transform:rotate(-4deg) scale(1.06)}
+#prog{position:fixed;bottom:0;inset-inline:0;height:6px;z-index:95;background:var(--or);transform:scaleX(0);transform-origin:left}
+:root[dir=rtl] #prog{transform-origin:right}
+/* work: logo tiles */
+.wl{list-style:none;margin:0;padding:0;border:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,22px)}
+.wl li{border:0;overflow:visible;opacity:0;transform:translateY(40px) scale(.96);transition:opacity .8s,transform 1s cubic-bezier(.2,.8,.1,1);transition-delay:calc(var(--n)*.08s)}
+.wl.in li{opacity:1;transform:none}
+.wl button{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%}
+.wl .tile{position:relative;display:grid;place-items:center;aspect-ratio:4/3;border-radius:24px;background:var(--tb);overflow:hidden;box-shadow:0 1px 0 rgba(0,0,0,.06);transition:transform .6s cubic-bezier(.2,.8,.1,1),box-shadow .6s,border-radius .6s}
+.wl .tile img{max-width:58%;max-height:58%;object-fit:contain;transition:transform .8s cubic-bezier(.2,.8,.1,1)}
+.wl .tile i{position:absolute;top:14px;inset-inline-end:14px;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:18px;background:#0B0B0F;color:#F2EFE8;transform:scale(0) rotate(-90deg);transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
+.wl .nm{display:block;padding:14px 4px 0;font:600 clamp(15px,1.3vw,18px)/1.3 var(--d);letter-spacing:-.01em;transition:transform .5s}
+:root[lang=ar] .wl .nm{font-family:var(--b);letter-spacing:0}
+.wl button:hover .tile,.wl button:focus-visible .tile{transform:translateY(-8px) rotate(-1deg);box-shadow:0 24px 50px -24px rgba(0,0,0,.45);border-radius:36px}
+.wl button:hover .tile img{transform:scale(1.1)}.wl button:hover .tile i,.wl button:focus-visible .tile i{transform:none}
+.wl button:hover .nm{transform:translateX(6px)}:root[dir=rtl] .wl button:hover .nm{transform:translateX(-6px)}
+@media(max-width:860px){.wl{grid-template-columns:1fr 1fr}.wl .tile{border-radius:18px}.wl .tile i{width:30px;height:30px;font-size:14px;top:10px;inset-inline-end:10px;transform:none}}
+@media(prefers-reduced-motion:reduce){.wl li{opacity:1;transform:none}}
+/* case videos */
+.vids{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.vid{flex:0 0 clamp(220px,26vw,290px);scroll-snap-align:start;color:inherit;text-decoration:none;opacity:0;transform:translateY(36px) rotate(-2deg);transition:opacity .7s calc(var(--k)*.12s + .2s),transform 1s cubic-bezier(.2,.8,.1,1) calc(var(--k)*.12s + .2s)}
+.in .vid{opacity:1;transform:none}.vr{opacity:0;transform:scale(.6);transition:opacity .4s,transform .5s cubic-bezier(.3,1.6,.5,1);transition-delay:calc(var(--k)*.12s + .7s + var(--j)*.09s)}.in .vr{opacity:1;transform:none}.vr:nth-child(4n+2){background:#2234FF;color:#F2EFE8}.vr:nth-child(4n+3){background:#C9C3FF}.vr:nth-child(4n+4){background:#0B0B0F;color:#F2EFE8}
+.vp{position:relative;display:block;aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#0B0B0F}
+.vp img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.8,.1,1),filter .6s;filter:saturate(.9) brightness(.85)}
+.vp::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(0,0,0,.7))}
+.play{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:#F2EFE8;display:grid;place-items:center;z-index:1;transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.play svg{width:26px;fill:#0B0B0F;margin-inline-start:3px}
+:root[dir=rtl] .play svg{margin:0 0 0 3px}
+.play::before{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px solid #F2EFE8;animation:vring 2s ease-out infinite}
+@keyframes vring{from{transform:scale(.85);opacity:.9}to{transform:scale(1.5);opacity:0}}
+.vp i{position:absolute;inset-inline:14px;bottom:12px;z-index:1;font:500 12px var(--d);font-style:normal;color:#F2EFE8;opacity:.85}
+.vrs{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.vr{display:inline-block;padding:4px 11px;border-radius:99px;background:#FF5B2E;color:#0B0B0F;font:600 12px var(--d)}
+.vid strong{display:block;margin-top:8px;font:600 clamp(15px,1.3vw,18px)/1.3 var(--d)}
+:root[lang=ar] .vr,:root[lang=ar] .vid strong,:root[lang=ar] .vp i{font-family:var(--b)}
+.vid:hover .vp img{transform:scale(1.08);filter:none}.vid:hover .play{transform:scale(1.15)}
+.vid:focus-visible .vp{outline:3px solid #2234FF;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.vid{opacity:1;transform:none}.play::before{animation:none}}
+.vp.np{background:var(--vb)}.vp.np::after{display:none}.vp.np em{position:absolute;inset:auto 18px 44px;font:800 clamp(22px,2.2vw,30px)/1.1 var(--h);font-style:normal;color:var(--vf);transition:transform .8s cubic-bezier(.2,.8,.1,1)}:root[lang=ar] .vp.np em{font-family:var(--b)}.vp.np i{color:var(--vf)}.vid:hover .vp.np em{transform:translateY(-6px)}
+.st-gal.n3{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:700px){.st-gal.n3{grid-template-columns:1fr 1fr}.st-gal.n3 figure:first-child{grid-column:span 2}.st-gal.n3 figure:first-child>div{aspect-ratio:4/3}}
+</style>
+<footer data-bg="or" id="foot"><div class="eyesw" aria-hidden="true"><span class="eye"><b></b></span><span class="eye"><b></b></span><span class="eyl" data-i="eyesL">still here? we see you.</span></div><div class="fn" id="fn" aria-hidden="true"></div><div class="frow"><span data-i="foot"></span><a href="#top" data-i="top">Back to the top ↑</a></div></footer>
+<div id="prog"></div><div id="nudge" role="status"></div>
+
+<script>
+{
+const CONFIG = {
+  portrait: "portrait.jpg", // e.g. "portrait.jpg" (a file beside index.html) — leave "" to use the placeholder
+  email: "",             // e.g. "name@domain.com"
+  phone: "",             // e.g. "+964 7xx xxx xxxx"
+  whatsapp: "9647807270441",          // digits only with country code, e.g. "9647xxxxxxxxx"
+  linkedin: "",          // full URL
+  instagram: "https://www.instagram.com/hussein_ayal",         // full URL
+  other: []              // [{label:"Behance", url:"https://..."}]
+};
+// Brands: set show:true only after confirmation; logo optional ("logos/name.png")
+const BRANDS = [
+  {en:"Kaka Samir",ar:"كاكا سمير",show:false},{en:"Qalaat Al-Raed",ar:"قلعة الرائد",show:false},
+  {en:"Rahlat Al-Dhil",ar:"رحلات الظل",show:false},{en:"Al-Sanad Medical Complex",ar:"مجمع السند الطبي",show:false},
+  {en:"Makhzan.com",ar:"مخزن كوم",show:false},{en:"Station 718",ar:"ستيشن 718",show:false},
+  {en:"Dr. Wael Al-Kaabi Clinic",ar:"عيادة د. وائل الكعبي",show:false},{en:"Makhlouf Restaurant",ar:"مطعم مخلوف",show:false},
+  {en:"Sadiq Al-Shammari",ar:"صادق الشمري",show:false}
+];
+// Status: "done" | "published" | "progress" | "concept" | "" (= not yet confirmed)
+const WORK = [
+  {cat:"script",status:"",title:{en:"“Lunch… on the Tigris”",ar:"«غداك... على دجلة»"},sub:{en:"Cinematic TVC script",ar:"سيناريو إعلان تلفزيوني سينمائي"},ind:{en:"Hospitality · Restaurant",ar:"ضيافة · مطاعم"},role:{en:"Concept & scriptwriting",ar:"الفكرة وكتابة السيناريو"}},
+  {cat:"script",status:"",title:{en:"“The moment has a place”",ar:"«اللحظة إلها مكان»"},sub:{en:"Cinematic VFX ad script",ar:"سيناريو إعلان سينمائي بالمؤثرات"},ind:{en:"Hospitality · Restaurant",ar:"ضيافة · مطاعم"},role:{en:"Concept & scriptwriting",ar:"الفكرة وكتابة السيناريو"}},
+  {cat:"campaign",status:"",title:{en:"“Honour her with a flower”",ar:"«قدّرها بوردة»"},sub:{en:"Two-month campaign concept",ar:"فكرة حملة لمدة شهرين"},ind:{en:"Retail · Florist",ar:"تجزئة · ورود"},role:{en:"Campaign concept & copy",ar:"فكرة الحملة والنصوص"}},
+  {cat:"social",status:"",title:{en:"Social content series",ar:"سلسلة محتوى سوشيال ميديا"},sub:{en:"Project title to add",ar:"يُضاف عنوان المشروع"},ind:{en:"Industry to add",ar:"يُضاف القطاع"},role:{en:"Content writing",ar:"كتابة المحتوى"}},
+  {cat:"copy",status:"",title:{en:"Advertising copy",ar:"نصوص إعلانية"},sub:{en:"Project title to add",ar:"يُضاف عنوان المشروع"},ind:{en:"Industry to add",ar:"يُضاف القطاع"},role:{en:"Copywriting",ar:"كتابة الإعلانات"}}
+];
+// Image slots: set img to a file beside index.html (e.g. "work/lunch-cover.jpg"); "" shows a suggested-image frame.
+const WIMG=[
+ {motif:"river",shot:{en:"Film still — the family table by the river at golden hour",ar:"لقطة من الفيلم — طاولة العائلة على النهر وقت الغروب"}},
+ {motif:"clock",shot:{en:"Key frame — the moment the VFX transition lands",ar:"لقطة مفتاحية — لحظة انتقال المؤثرات"}},
+ {motif:"flower",shot:{en:"Campaign key visual — one flower, handed over",ar:"الصورة الرئيسية للحملة — وردة واحدة تُهدى"}},
+ {motif:"social",shot:{en:"Grid of 6–9 published posts",ar:"شبكة من 6 إلى 9 منشورات منشورة"}},
+ {motif:"type",shot:{en:"Ad layout carrying your headline",ar:"تصميم الإعلان مع العنوان الذي كتبته"}}];
+WORK.forEach((w,i)=>{Object.assign(w,WIMG[i]||{motif:"type",shot:{en:"Project cover",ar:"غلاف المشروع"}});w.img??="";w.gallery??=["","",""]});
+// ---- Case study: Kaka Samir (full story) ----
+WORK.unshift({cat:"campaign",status:"done",videos:[{url:"https://www.instagram.com/reel/DdpGiuQoCHi/",poster:"work/v-ks1.jpg",pos:"27% 50%",title:{en:"Kaka Samir is coming to Baghdad",ar:"كاكا سمير جاي لبغداد"},role:{en:["Concept","Direction","Full crew supervision","Talent & location coordination"],ar:["كتابة الفكرة","الإخراج","الإشراف الكامل على الفريق المنفّذ","التنسيق مع الموديلز واللوكيشن"]}},{url:"https://www.instagram.com/reel/DfAoFClII-w/",poster:"work/v-ks2.jpg",pos:"50% 40%",title:{en:"Do you know Kaka Samir?",ar:"تعرف كاكا سمير؟"},role:{en:["Concept","Direction","Full crew supervision"],ar:["كتابة الفكرة","الإخراج","الإشراف الكامل على الفريق المنفّذ"]}},{url:"https://www.instagram.com/reel/Dfcymr0IL77/",poster:"work/v-ks3.jpg",pos:"45% 50%",title:{en:"Kaka Samir’s car ran out of fuel!",ar:"سيارة كاكا سمير خلصت بانزين!"},role:{en:["Concept","Direction","Full crew supervision","Talent & location coordination"],ar:["كتابة الفكرة","الإخراج","الإشراف الكامل على الفريق المنفّذ","التنسيق مع الموديلز واللوكيشن"]}}],client:"Kaka Samir",img:"work/kaka-samir.jpg",fit:"contain",bg:"#F8EEE4",gallery:["","",""],motif:"type",board:{t:{en:"“Out of fuel” — scene 5: the ending",ar:"«خلص البانزين» — المشهد 5: النهاية"},lines:[{en:["Kaka Samir","So it’s close?"],ar:["كاكا سمير","يعني قريبة؟"]},{en:["The boy","Yes, close, Kurdish uncle."],ar:["الولد","اي قريبة عمو الكردي"]},{en:["Kaka Samir","Haha — my name is Kaka Samir."],ar:["كاكا سمير","هههه اسمي كاكا سمير"]}],frames:[{src:"work/ksb1.jpg",cap:{en:"The exchange between Kaka Samir and the boy",ar:"الحوار بين كاكا سمير والطفل"}},{src:"work/ksb2.jpg",cap:{en:"Close-up: the boy smiles",ar:"لقطة قريبة على الطفل وهو يبتسم"}},{src:"work/ksb3.jpg",cap:{en:"Kaka Samir says goodbye",ar:"كاكا سمير يودّع الطفل قبل مواصلة الطريق"}},{src:"work/ksb4.jpg",cap:{en:"The car heads off towards Baghdad",ar:"السيارة تبتعد في الطريق إلى بغداد"}}]},shots:[{src:"work/ks-still.jpg",k:"wide",cap:{en:"From the campaign film",ar:"من فيلم الحملة"}},{src:"work/ks-grade.jpg",k:"land",cap:{en:"In the edit — colour grade",ar:"مرحلة المونتاج والتلوين"}},{src:"work/ks-night.jpg",k:"tall",cap:{en:"Behind the scenes — night shoot",ar:"كواليس — تصوير ليلي"}},{src:"work/ks-set.jpg",k:"tall",cap:{en:"Behind the scenes — on set",ar:"كواليس — موقع التصوير"}}],
+ title:{en:"Kaka Samir: The Arrival of a Mystery",ar:"كاكا سمير: لغز الوصول"},
+ sub:{en:"Brand launch teaser campaign",ar:"حملة تشويقية لإطلاق علامة"},
+ ind:{en:"Hospitality · Restaurant",ar:"ضيافة · مطاعم"},
+ role:{en:"Strategy · Creative direction · Campaign · Social",ar:"الاستراتيجية · الإدارة الإبداعية · الحملة · السوشيال"},
+ shot:{en:"Teaser posts and the reveal",ar:"منشورات التشويق والكشف"},
+ story:{
+  en:{msg:"Kaka Samir is coming to Baghdad.",
+   overview:["Kaka Samir was a brand launch: introducing a new hospitality destination to the Baghdad market through a teaser campaign.","Instead of revealing the business straight away, the strategy built curiosity, mystery and anticipation around the brand’s arrival."],
+   questions:["Who is Kaka Samir?","Why is he coming to Baghdad?","What is he bringing with him?"],
+   challenge:"Launching a new brand into a competitive market takes more than announcing an opening. The challenge was to capture attention before revealing the business, build a first connection with the audience, and create anticipation around the brand.",
+   conceptH:"A story before the reveal.",
+   concept:"The campaign turned Kaka Samir’s arrival in Baghdad into a story. Teaser messages and creative content introduced an arrival without saying exactly what was coming. Mystery became the main communication tool, building recognition and curiosity ahead of the official reveal.",
+   strategy:[["Awareness","Introduce the Kaka Samir name and establish its presence in Baghdad."],["Curiosity","Teaser content around why Kaka Samir is coming, while keeping the business itself a secret."],["Anticipation","Keep interest alive with consistent communication and storytelling until the reveal."]],
+   role:["Overall marketing strategy","The central campaign concept","Creative ideas & messaging","Storytelling direction","Social media management","Leading the creative team","Directing content & execution","Consistency across digital channels"],
+   posQ:"A Kurdish taste, hosted with Iraqi hospitality.",
+   pos:"Part of a wider brand direction that connects Kurdish identity with Iraqi hospitality, preparing Baghdad for Kaka Samir.",
+   info:[["Client","Kaka Samir"],["Industry","Hospitality & restaurant"],["Project type","Brand awareness & teaser campaign"],["Market","Baghdad, Iraq"],["Services","Marketing strategy · Creative concept · Campaign management · Social media · Creative team leadership"]]},
+  ar:{msg:"كاكا سمير قادم إلى بغداد.",
+   overview:["كاكا سمير مشروع إطلاق علامة: تقديم وجهة ضيافة جديدة إلى السوق البغدادي من خلال حملة تشويقية.","بدلاً من الكشف عن طبيعة المشروع مباشرة، بنت الاستراتيجية الفضول والغموض والترقّب حول وصول العلامة."],
+   questions:["مَن هو كاكا سمير؟","لماذا هو قادم إلى بغداد؟","وماذا يحمل معه؟"],
+   challenge:"تقديم علامة جديدة في سوق تنافسي يحتاج أكثر من إعلان افتتاح. التحدي كان جذب انتباه الجمهور قبل الكشف عن المشروع، وبناء صلة أولى معه، وصناعة الترقّب حول العلامة.",
+   conceptH:"قصة قبل الكشف.",
+   concept:"حوّلت الحملة وصول كاكا سمير إلى بغداد إلى قصة. رسائل تشويقية ومحتوى إبداعي قدّما فكرة الوصول دون أن يُقال ما القادم بالضبط. أصبح الغموض أداة التواصل الأساسية، فبنى التعرّف على العلامة والفضول حولها قبل الكشف الرسمي.",
+   strategy:[["الوعي","تقديم اسم كاكا سمير وترسيخ حضوره في بغداد."],["الفضول","محتوى تشويقي حول سبب قدوم كاكا سمير، مع إبقاء طبيعة المشروع سرّاً."],["الترقّب","إبقاء الاهتمام حيّاً بتواصل منتظم وسرد قصصي حتى لحظة الكشف."]],
+   role:["الاستراتيجية التسويقية الشاملة","الفكرة المركزية للحملة","الأفكار الإبداعية والرسائل","اتجاه السرد القصصي","إدارة منصات التواصل","قيادة الفريق الإبداعي","توجيه المحتوى والتنفيذ","توحيد التواصل الرقمي"],
+   posQ:"طعم كردي، بضيافة عراقية.",
+   pos:"جزء من اتجاه أوسع لبناء العلامة يربط الهوية الكردية بالضيافة العراقية، تمهيداً لوصول كاكا سمير إلى بغداد.",
+   info:[["العميل","كاكا سمير"],["القطاع","الضيافة والمطاعم"],["نوع المشروع","حملة توعية وتشويق للعلامة"],["السوق","بغداد، العراق"],["الخدمات","الاستراتيجية التسويقية · الفكرة الإبداعية · إدارة الحملة · السوشيال ميديا · قيادة الفريق الإبداعي"]]}}});
+WORK.splice(1,0,{cat:"social",status:"done",videos:[{url:"https://www.instagram.com/reel/DahySMfqVEv/",poster:"work/v-qa1.jpg",pos:"62% 50%",title:{en:"A documentary on Anzali Lagoon",ar:"فيديو وثائقي عن تالاب أنزلي"},role:{en:["Concept","Direction","Full crew supervision"],ar:["كتابة الفكرة","الإخراج","الإشراف الكامل على الفريق المنفّذ"]}},{url:"https://www.instagram.com/reel/DapmMbCOn88/",vb:"#104F46",vf:"#F6C21C",title:{en:"Hotels in Iran",ar:"فيديو عن الفنادق في إيران"},role:{en:["Concept","Direction","Full crew supervision","Talent coordination"],ar:["كتابة الفكرة","الإخراج","الإشراف الكامل على الفريق المنفّذ","التنسيق مع الموديلز"]}},{url:"https://www.instagram.com/reel/DaqEuRUNBtd/",poster:"work/qa-cable.jpg",pos:"60% 50%",title:{en:"The forests of Namak Abrud",ar:"غابات نمك آبرود"},role:{en:["Concept","Direction","Full crew supervision","Talent coordination"],ar:["كتابة الفكرة","الإخراج","الإشراف الكامل على الفريق المنفّذ","التنسيق مع الموديلز"]}},{url:"https://www.instagram.com/reel/DbxiWcyuS0g/",poster:"work/v-qa3.jpg",pos:"50% 40%",title:{en:"Travel tips: an awareness video",ar:"فيديو توعوي للمسافرين"},role:{en:["Concept","Direction","Full crew supervision","Talent coordination"],ar:["كتابة الفكرة","الإخراج","الإشراف الكامل على الفريق المنفّذ","التنسيق مع الموديلز"]}},{url:"https://www.instagram.com/reel/Dcqnuj1t_-Q/",poster:"work/v-qa4.jpg",pos:"50% 40%",title:{en:"Travel visas explained",ar:"فيديو توعوي عن فيزا السفر"},role:{en:["Concept","Direction","Full crew supervision","Talent coordination"],ar:["كتابة الفكرة","الإخراج","الإشراف الكامل على الفريق المنفّذ","التنسيق مع الموديلز"]}},{url:"https://www.instagram.com/reel/DcFtjjTqTkz/",poster:"work/v-qa5.jpg",pos:"58% 50%",title:{en:"Sri Lanka",ar:"فيديو عن سريلانكا"},role:{en:["Concept","Voice-over","Editing"],ar:["كتابة الفكرة","التعليق الصوتي","المونتاج"]}},{url:"https://www.instagram.com/reel/DdM2v2JOho3/",poster:"work/v-qa6.jpg",pos:"30% 50%",title:{en:"Northern Iran",ar:"فيديو عن شمال إيران"},role:{en:["Concept","Voice-over","Editing"],ar:["كتابة الفكرة","التعليق الصوتي","المونتاج"]}}],client:"Qalaat Al-Raed",img:"work/qalaat.png",fit:"contain",bg:"#104F46",fg:"#F6C21C",gallery:["","",""],motif:"social",shots:[{src:"work/qa-anzali.jpg",k:"wide",cap:{en:"Northern Iran: Anzali Lagoon video, 1,433 likes · 158 shares",ar:"شمال إيران: فيديو تالاب أنزلي — 1,433 إعجاب · 158 مشاركة"}},{src:"work/qa-reel1.jpg",k:"tall",cap:{en:"Trip programme video",ar:"فيديو برنامج رحلة"}},{src:"work/qa-reel2.jpg",k:"tall",cap:{en:"Hook-led travel tips video",ar:"فيديو نصائح سفر يبدأ بخطّاف"}},{src:"work/qa-cable.jpg",k:"land",cap:{en:"Cable-car video, 485 likes · 24 comments",ar:"فيديو التلفريك — 485 إعجاب · 24 تعليق"}},{src:"work/qa-boat1.jpg",k:"tall",cap:{en:"Destination photography",ar:"تصوير الوجهة"}},{src:"work/qa-boat2.jpg",k:"tall",cap:{en:"Destination photography",ar:"تصوير الوجهة"}},{src:"work/qa-bts1.jpg",k:"tall",cap:{en:"Behind the scenes: office shoot",ar:"كواليس — تصوير في المكتب"}},{src:"work/qa-bts2.jpg",k:"tall",cap:{en:"Behind the scenes: interview setup",ar:"كواليس — تجهيز لقاء"}}],
+ title:{en:"Qalaat Al-Raed: Travel Beyond Expectations",ar:"قلعة الرائد: سفرٌ يتجاوز التوقعات"},
+ sub:{en:"Digital marketing & social media management",ar:"تسويق رقمي وإدارة منصات التواصل"},
+ ind:{en:"Travel · Tourism",ar:"سفر · سياحة"},
+ role:{en:"Marketing strategy · Content strategy · Social media · Creative direction",ar:"الاستراتيجية التسويقية · استراتيجية المحتوى · السوشيال ميديا · الإدارة الإبداعية"},
+ shot:{en:"Published posts and videos",ar:"منشورات وفيديوهات منشورة"},
+ story:{
+  en:{overview:["Qalaat Al-Raed is a travel and tourism company working in the Iraqi market.","The project built the brand’s digital presence through strategic content planning, creative communication and social media management.","The aim was to move past the usual travel ad: present destinations as experiences worth discovering, and talk about the company’s trips in a way that connects with an Iraqi audience."],
+   challenge:"Travel is a crowded market. Many companies lean on repetitive promotional posts, destination photos and price-led ads. The challenge was a more engaging way of communicating: one that sets the brand apart, earns attention and makes its trips more appealing.",
+   conceptH:"Destinations as experiences, not adverts.",
+   concept:"The content presented travel through storytelling aimed at the audience. Instead of long introductions or traditional presenter-led videos, the creative approach leaned on direct messages, Iraqi voice-over, destination-led stories and strong visuals.",
+   strategyH:"Content strategy",
+   strategy:[["Destination marketing","Presenting destinations through engaging visual and audio content."],["Promotional content","Communicating offers and trip details in clear, direct, attractive messages."],["Audience engagement","Content built to catch attention and invite interaction with the brand."],["Social media communication","A consistent publishing direction aligned with the company’s marketing goals."]],
+   role:["Marketing & content planning","Creative content ideas","Social media management","Campaign & promotional content","Creative direction & content supervision","Coordinating content production","Messaging for the Iraqi audience"],
+   info:[["Client","Qalaat Al-Raed Travel & Tourism"],["Industry","Travel & tourism"],["Market","Iraq"],["Project type","Digital marketing & social media management"],["Services","Content strategy · Creative direction · Social media management · Promotional campaigns"]]},
+  ar:{overview:["قلعة الرائد شركة سفر وسياحة تعمل في السوق العراقي.","ركّز المشروع على بناء الحضور الرقمي للعلامة من خلال تخطيط استراتيجي للمحتوى، وتواصل إبداعي، وإدارة منصات التواصل.","الهدف كان تجاوز الإعلان السياحي التقليدي: تقديم الوجهات كتجارب تستحق الاكتشاف، والحديث عن رحلات الشركة بطريقة تصل إلى الجمهور العراقي."],
+   challenge:"سوق السفر شديد التنافس، وكثير من الشركات تعتمد على منشورات ترويجية مكررة، وصور وجهات، وإعلانات تقوم على السعر. التحدي كان أسلوب تواصل أكثر جذباً: يميّز العلامة، ويشدّ انتباه الجمهور، ويجعل عروض السفر أكثر إغراءً.",
+   conceptH:"الوجهة تجربة، لا إعلان.",
+   concept:"قدّم المحتوى السفر عبر سرد قصصي موجّه إلى الجمهور. بدلاً من المقدمات الطويلة أو الفيديوهات التقليدية التي يقدّمها مقدّم أمام الكاميرا، اعتمد الأسلوب الإبداعي على رسائل مباشرة، وتعليق صوتي باللهجة العراقية، وقصص تنطلق من الوجهة، ومحتوى بصري جذّاب.",
+   strategyH:"استراتيجية المحتوى",
+   strategy:[["تسويق الوجهات","تقديم الوجهات السياحية بمحتوى بصري وصوتي جذّاب."],["المحتوى الترويجي","إيصال العروض وتفاصيل الرحلات برسائل واضحة ومباشرة وجذّابة."],["تفاعل الجمهور","محتوى مصمَّم لشدّ الانتباه وتشجيع التفاعل مع العلامة."],["التواصل عبر المنصات","اتجاه نشر ثابت ينسجم مع الأهداف التسويقية للشركة."]],
+   role:["التخطيط التسويقي وتخطيط المحتوى","تطوير الأفكار الإبداعية","إدارة منصات التواصل","تطوير الحملات والمحتوى الترويجي","الإدارة الإبداعية والإشراف على المحتوى","تنسيق إنتاج المحتوى","صياغة رسائل للجمهور العراقي"],
+   info:[["العميل","قلعة الرائد للسفر والسياحة"],["القطاع","السفر والسياحة"],["السوق","العراق"],["نوع المشروع","تسويق رقمي وإدارة منصات التواصل"],["الخدمات","استراتيجية المحتوى · الإدارة الإبداعية · إدارة منصات التواصل · الحملات الترويجية"]]}}});
+WORK.splice(2,0,
+{cat:"lead",status:"done",client:"Pixel Pioneer",img:"work/cv-pixel.png",fit:"contain",bg:"#EAF4EE",fg:"#24418F",gallery:["","",""],motif:"social",
+ title:{en:"Pixel Pioneer: Leading Marketing & Creative",ar:"بكسل بايونير: قيادة التسويق والإبداع"},
+ sub:{en:"Marketing manager · Creative director · Department supervisor",ar:"مدير تسويق · مدير إبداعي · مشرف أقسام"},
+ ind:{en:"Digital marketing · Software · UAE",ar:"تسويق رقمي · برمجيات · الإمارات"},
+ role:{en:"Marketing leadership · Creative direction",ar:"قيادة التسويق · الإدارة الإبداعية"},shot:{en:"Campaign work",ar:"أعمال الحملات"},
+ story:{en:{overview:["Pixel Pioneer is a digital marketing and software development company in the UAE.","I worked there as marketing manager, creative director and department supervisor: building and running the marketing strategy while overseeing several departments so they worked towards shared goals."],
+   role:["Marketing strategy & execution","Leading the marketing and creative teams","Directing content creation","Digital campaign development","Managing creative projects","Pairing creative ideas with marketing analytics","Coordinating multiple departments"],
+   impact:["Better overall team performance, stronger brand engagement and a wider customer base, through campaigns built on planned strategy and content shaped around the audience."],
+   info:[["Company","Pixel Pioneer"],["Industry","Digital marketing & software"],["Market","UAE"],["Position","Marketing manager · Creative director · Department supervisor"]]},
+  ar:{overview:["بكسل بايونير شركة تسويق رقمي وتطوير برمجيات في الإمارات.","عملت فيها مديراً للتسويق ومديراً إبداعياً ومشرفاً على الأقسام: أبني الاستراتيجية التسويقية وأنفّذها، وأشرف على عدة أقسام لتعمل نحو أهداف مشتركة."],
+   role:["بناء الاستراتيجية التسويقية وتنفيذها","قيادة فريقي التسويق والإبداع","توجيه صناعة المحتوى","تطوير الحملات الرقمية","إدارة المشاريع الإبداعية","دمج الأفكار الإبداعية مع تحليل البيانات","تنسيق العمل بين الأقسام"],
+   impact:["تحسين أداء الفريق، وزيادة التفاعل مع العلامة، وتوسيع قاعدة العملاء، من خلال حملات مبنية على استراتيجية مدروسة ومحتوى يناسب الجمهور."],
+   info:[["الشركة","بكسل بايونير"],["القطاع","التسويق الرقمي والبرمجيات"],["السوق","الإمارات"],["المنصب","مدير تسويق · مدير إبداعي · مشرف أقسام"]]}}},
+{cat:"lead",status:"done",client:"Sumer United Bank",img:"work/cv-sumer.png",fit:"contain",bg:"#F2F5F1",fg:"#1D3557",gallery:["","",""],motif:"type",
+ title:{en:"Sumer United Bank: Electronic Cards",ar:"مصرف سومر المتحد: البطاقات الإلكترونية"},
+ sub:{en:"Marketing manager, electronic cards project",ar:"مدير تسويق مشروع البطاقات الإلكترونية"},
+ ind:{en:"Banking · Fintech · Iraq",ar:"مصارف · تقنية مالية · العراق"},
+ role:{en:"Marketing strategy · Campaigns · Product liaison",ar:"الاستراتيجية التسويقية · الحملات · التنسيق مع فريق التطبيق"},shot:{en:"Campaign work",ar:"أعمال الحملات"},
+ story:{en:{overview:["I was marketing manager for the electronic cards project at Sumer United Bank.","Alongside marketing, I was the main link between the bank’s app development team and its users: explaining technical issues, errors and user feedback, and passing on what the app needed to improve."],
+   role:["Comprehensive marketing strategy","Market analysis","Advertising campaign design","Partner & customer relationships","Digital and traditional channels","Liaison between users and the app team"],
+   impact:["A better user experience, more awareness of the product, and a higher adoption rate for electronic cards in the Iraqi market."],
+   info:[["Company","Sumer United Bank"],["Industry","Banking · Electronic cards"],["Market","Iraq"],["Position","Marketing manager"]]},
+  ar:{overview:["عملت مديراً للتسويق في مشروع البطاقات الإلكترونية لدى مصرف سومر المتحد.","إلى جانب التسويق، كنت حلقة الوصل الأساسية بين فريق تطوير تطبيق المصرف والمستخدمين: أشرح المشاكل التقنية والأخطاء وملاحظات المستخدمين، وأنقل ما يحتاجه التطبيق من تحسينات."],
+   role:["الاستراتيجية التسويقية الشاملة","تحليل السوق","تصميم الحملات الإعلانية","إدارة العلاقة مع الشركاء والعملاء","القنوات الرقمية والتقليدية","التنسيق بين المستخدمين وفريق التطبيق"],
+   impact:["تحسين تجربة المستخدم، وزيادة الوعي بالمنتج، ورفع نسبة اعتماد البطاقات الإلكترونية في السوق العراقي."],
+   info:[["الجهة","مصرف سومر المتحد"],["القطاع","المصارف · البطاقات الإلكترونية"],["السوق","العراق"],["المنصب","مدير تسويق"]]}}},
+{cat:"lead",status:"done",client:"Betaqati",img:"work/cv-betaqati.png",fit:"contain",bg:"#FFD54A",fg:"#0B0B0F",gallery:["","",""],motif:"type",
+ title:{en:"Betaqati: One Project, Two Markets",ar:"بطاقتي: مشروع واحد في سوقين"},
+ sub:{en:"Marketing manager, Iraq & UAE",ar:"مدير تسويق في العراق والإمارات"},
+ ind:{en:"Fintech · Electronic cards",ar:"تقنية مالية · بطاقات إلكترونية"},
+ role:{en:"Marketing strategy · Digital campaigns · Partnerships",ar:"الاستراتيجية التسويقية · الحملات الرقمية · الشراكات"},shot:{en:"Campaign work",ar:"أعمال الحملات"},
+ story:{en:{overview:["Betaqati is a temporary electronic cards project operating in Iraq and the UAE. I was its marketing manager."],
+   challenge:"Two markets with different cultures and different regulatory procedures. One marketing approach would not fit both.",
+   role:["Market research","Marketing strategy for both markets","Targeted digital campaigns","Partner & customer relationships","Ongoing digital engagement"],
+   impact:["Higher sales, a wider customer base and a stronger presence for the project in both countries."],
+   info:[["Project","Betaqati"],["Industry","Electronic cards"],["Markets","Iraq · UAE"],["Position","Marketing manager"]]},
+  ar:{overview:["بطاقتي مشروع بطاقات إلكترونية مؤقتة يعمل في العراق والإمارات، وكنت مدير التسويق فيه."],
+   challenge:"سوقان بثقافتين مختلفتين وإجراءات تنظيمية مختلفة، وأسلوب تسويقي واحد لا يناسب الاثنين.",
+   role:["أبحاث السوق","استراتيجية تسويقية لكل سوق","حملات رقمية موجّهة","بناء العلاقة مع الشركاء والعملاء","تفاعل رقمي مستمر"],
+   impact:["زيادة المبيعات، وتوسيع قاعدة العملاء، وتعزيز حضور المشروع في البلدين."],
+   info:[["المشروع","بطاقتي"],["القطاع","البطاقات الإلكترونية"],["الأسواق","العراق · الإمارات"],["المنصب","مدير تسويق"]]}}},
+{cat:"lead",status:"done",videos:[{url:"https://www.instagram.com/reel/DHV7vDroXYv/",poster:"work/v-hr1.jpg",pos:"55% 45%",title:{en:"Harrayr sponsors the “Hawa’una Ata’una” festival",ar:"حراير راعي مهرجان «حواؤنا عطاؤنا»"},role:{en:["Direction","Production crew supervision"],ar:["الإخراج","الإشراف على فريق الإنتاج"]}},{url:"https://www.instagram.com/reel/DHjW-MWoJtC/",poster:"work/v-hr2.jpg",pos:"45% 40%",title:{en:"Answer & win",ar:"جاوب واربح"},role:{en:["Concept","Direction","Production crew supervision"],ar:["كتابة الفكرة","الإخراج","الإشراف على فريق الإنتاج"]}},{url:"https://www.instagram.com/reel/DHoZWF0o8Or/",poster:"work/v-hr3.jpg",pos:"50% 40%",title:{en:"Harrayr offers",ar:"عروض حراير"},role:{en:["Concept","Direction","Production crew supervision"],ar:["كتابة الفكرة","الإخراج","الإشراف على فريق الإنتاج"]}},{url:"https://www.instagram.com/reel/DIttSeSKZnS/",poster:"work/v-hr4.jpg",pos:"50% 40%",title:{en:"Our products",ar:"منتجاتنا"},role:{en:["Concept","Direction","Production crew supervision"],ar:["كتابة الفكرة","الإخراج","الإشراف على فريق الإنتاج"]}},{url:"https://www.instagram.com/reel/DJZeC4qonZ7/",poster:"work/v-hr5.jpg",pos:"35% 50%",title:{en:"The sunblock film",ar:"فيديو منتج واقي الشمس"},role:{en:["Concept","Direction","Production crew supervision"],ar:["كتابة الفكرة","الإخراج","الإشراف على فريق الإنتاج"]}},{url:"https://www.instagram.com/reel/DJhBlF1IQ3G/",poster:"work/v-hr6.jpg",pos:"50% 45%",title:{en:"How to use it",ar:"طريقة الاستخدام"},role:{en:["Concept","Direction","Production crew supervision"],ar:["كتابة الفكرة","الإخراج","الإشراف على فريق الإنتاج"]}},{url:"https://www.instagram.com/reel/DJow5yPoST1/",poster:"work/v-hr7.jpg",pos:"60% 40%",title:{en:"Body splash: a comedy sketch",ar:"فيديو كوميدي عن السبلاشات"},role:{en:["Concept","Direction","Production crew supervision"],ar:["كتابة الفكرة","الإخراج","الإشراف على فريق الإنتاج"]}},{url:"https://www.instagram.com/reel/DMYOJRqompW/",poster:"work/v-hr8.jpg",pos:"50% 50%",title:{en:"Deodorant: move without worry",ar:"ديودرنت — حركة بدون قلق"},role:{en:["Concept","Direction","Production crew supervision"],ar:["كتابة الفكرة","الإخراج","الإشراف على فريق الإنتاج"]}},{url:"https://www.instagram.com/reel/DMiLL5LozPd/",poster:"work/v-hr9.jpg",pos:"40% 40%",title:{en:"The roll-on deodorant film",ar:"فيديو منتج مزيل التعرّق"},role:{en:["Concept","Direction","Production crew supervision"],ar:["كتابة الفكرة","الإخراج","الإشراف على فريق الإنتاج"]}},{url:"https://www.instagram.com/reel/DRme9BYDKp9/",vb:"#1F4D47",vf:"#EEF0E8",title:{en:"Heritage & Harrayr: a motion graphics film",ar:"موشن غرافيك — التراث وحراير"},role:{en:["Concept","Production crew supervision"],ar:["كتابة الفكرة","الإشراف على فريق الإنتاج"]}}],client:"Harrayr",img:"work/cv-harrayr.png",fit:"contain",bg:"#EEF0E8",fg:"#1F4D47",gallery:["","",""],motif:"flower",shots:[{src:"work/hr-pano.jpg",k:"pano",cap:{en:"Summer roll-on campaign: three key visuals",ar:"حملة مزيلات العرق الصيفية — ثلاث تصاميم"}},{src:"work/hr1.jpg",k:"tall",cap:{en:"Fragrance shoot",ar:"تصوير العطور"}},{src:"work/hr2.jpg",k:"tall",cap:{en:"Fragrance shoot: product detail",ar:"تصوير العطور — تفاصيل المنتج"}},{src:"work/hr3.jpg",k:"tall",cap:{en:"Sunblock post",ar:"منشور واقي الشمس"}},{src:"work/hr4.jpg",k:"tall",cap:{en:"Instagram feed",ar:"صفحة إنستغرام"}},{src:"work/hr5.jpg",k:"land",cap:{en:"Editing the brand TVC",ar:"مونتاج الإعلان التلفزيوني للعلامة"}},{src:"work/hr6.jpg",k:"tall",cap:{en:"Behind the scenes: gym shoot",ar:"كواليس — تصوير في النادي"}}],
+ title:{en:"Harrayr: Growing a Beauty Brand",ar:"حراير: تنمية علامة جمال"},
+ sub:{en:"Marketing & campaign development manager",ar:"مدير التسويق وتطوير الحملات"},
+ ind:{en:"Beauty · Retail",ar:"تجميل · تجزئة"},
+ role:{en:"Marketing strategy · Campaigns · Team restructuring",ar:"الاستراتيجية التسويقية · الحملات · إعادة هيكلة الفريق"},shot:{en:"Campaign work",ar:"أعمال الحملات"},
+ story:{en:{overview:["Harrayr is a beauty brand with more than 90 products. I was its marketing and campaign development manager.","Part of the job was internal: restructuring the marketing system, improving processes and making the team more efficient."],
+   role:["Restructuring the internal marketing system","Marketing strategy for awareness and sales","Digital marketing & social campaigns","Influencer collaborations","Event management","Market data & consumer behaviour analysis"],
+   impact:["A stronger position for Harrayr in the beauty market and a larger market share."],
+   info:[["Brand","Harrayr"],["Industry","Beauty products"],["Range","90+ products"],["Position","Marketing & campaign development manager"]]},
+  ar:{overview:["حراير علامة منتجات تجميل تضم أكثر من 90 منتجاً، وكنت مدير التسويق وتطوير الحملات فيها.","جزء من العمل كان داخلياً: إعادة هيكلة منظومة التسويق، وتحسين العمليات، ورفع كفاءة الفريق."],
+   role:["إعادة هيكلة منظومة التسويق الداخلية","استراتيجية لرفع الوعي وزيادة المبيعات","التسويق الرقمي وحملات السوشيال","التعاون مع المؤثرين","إدارة الفعاليات","تحليل بيانات السوق وسلوك المستهلك"],
+   impact:["تعزيز مكانة حراير في سوق منتجات التجميل وزيادة حصتها السوقية."],
+   info:[["العلامة","حراير"],["القطاع","منتجات التجميل"],["عدد المنتجات","أكثر من 90"],["المنصب","مدير التسويق وتطوير الحملات"]]}}},
+{cat:"media",status:"done",client:"Samarra Satellite Channel",img:"work/cv-samarra.png",fit:"contain",bg:"#1A1714",fg:"#F6B92B",gallery:["","",""],motif:"type",
+ title:{en:"Samarra TV: 70+ Documentaries",ar:"قناة سامراء: أكثر من 70 فيلماً وثائقياً"},
+ sub:{en:"Documentary writing & narration",ar:"كتابة وتعليق صوتي للأفلام الوثائقية"},
+ ind:{en:"Television · Documentary",ar:"تلفزيون · وثائقي"},
+ role:{en:"Writing · Voice-over · Creative supervision",ar:"الكتابة · التعليق الصوتي · الإشراف الإبداعي"},shot:{en:"Episode stills",ar:"لقطات من الحلقات"},
+ story:{en:{overview:["I contributed to more than 70 documentary productions with Samarra Satellite Channel, covering cultural, historical and social topics.","For the programme “Tawareekh”, a documentary series on world history, I wrote the episodes, recorded the narration in my own voice and oversaw the creative side."],
+   role:["Writing documentary episodes","Voice-over narration","Creative supervision","Cultural, historical & social topics"],
+   info:[["Channel","Samarra Satellite Channel"],["Format","Documentary"],["Productions","70+"],["Series","“Tawareekh” (Dates) — world history"]]},
+  ar:{overview:["شاركت في أكثر من 70 إنتاجاً وثائقياً مع قناة سامراء الفضائية، في مواضيع ثقافية وتاريخية واجتماعية.","في برنامج «تواريخ»، وهو سلسلة وثائقية عن تاريخ العالم، كتبت الحلقات وسجّلت التعليق بصوتي وأشرفت على الجانب الإبداعي."],
+   role:["كتابة الحلقات الوثائقية","التعليق الصوتي","الإشراف الإبداعي","مواضيع ثقافية وتاريخية واجتماعية"],
+   info:[["القناة","قناة سامراء الفضائية"],["النوع","وثائقي"],["عدد الإنتاجات","أكثر من 70"],["السلسلة","«تواريخ» — تاريخ العالم"]]}}});
+WORK.splice(2,0,{cat:"lead",status:"done",videos:[{url:"https://www.instagram.com/reel/DWwxpNaCmjo/",poster:"work/v-nj1.jpg",pos:"50% 55%",title:{en:"The building’s structure is complete",ar:"فيديو اكتمال هيكل بناء"},role:{en:["Concept"],ar:["كتابة الفكرة"]}},{url:"https://www.instagram.com/reel/DVhGBNajXTA/",poster:"work/v-nj2.jpg",pos:"45% 55%",title:{en:"A building in Karrada",ar:"بناية في الكرادة"},role:{en:["Concept"],ar:["كتابة الفكرة"]}},{url:"https://www.instagram.com/reel/DVElShKCYVs/",poster:"work/v-nj3.jpg",pos:"50% 50%",title:{en:"The Arasat building",ar:"بناية العرصات"},role:{en:["Concept","Crew supervision"],ar:["كتابة الفكرة","الإشراف على فريق التنفيذ"]}},{url:"https://www.instagram.com/reel/DUWBmK4iKJK/",poster:"work/v-nj4.jpg",pos:"50% 45%",title:{en:"The Zayouna building",ar:"بناية زيونة"},role:{en:["Concept","Crew supervision"],ar:["كتابة الفكرة","الإشراف على فريق التنفيذ"]}},{url:"https://www.instagram.com/reel/DUTF87CiKoK/",poster:"work/v-nj5.jpg",pos:"50% 40%",title:{en:"Why isn’t the floor plan enough?",ar:"ليش الخريطة مو كافية؟"},role:{en:["Concept","Crew supervision"],ar:["كتابة الفكرة","الإشراف على فريق التنفيذ"]}},{url:"https://www.instagram.com/reel/DS7S03hiJhN/",poster:"work/v-nj6.jpg",pos:"50% 50%",title:{en:"Inside the team’s meeting room",ar:"اجتماع الفريق"},role:{en:["Concept","Direction","Crew supervision"],ar:["كتابة الفكرة","الإخراج","الإشراف على فريق التنفيذ"]}},{url:"https://www.instagram.com/reel/DR1zUZ4kVCJ/",poster:"work/v-nj7.jpg",pos:"50% 50%",title:{en:"Got a building and want a basement?",ar:"عندك بناية وتريد تسوي سرداب؟"},role:{en:["Concept","Direction","Crew supervision"],ar:["كتابة الفكرة","الإخراج","الإشراف على فريق التنفيذ"]}},{url:"https://www.instagram.com/reel/DLLDejFonEz/",poster:"work/v-nj8.jpg",pos:"48% 50%",title:{en:"From an old house to a modern villa",ar:"بيت قديم إلى فيلا مودرن"},role:{en:["Concept","Direction","Crew supervision"],ar:["كتابة الفكرة","الإخراج","الإشراف على فريق التنفيذ"]}}],client:"Nahj Al-Rafidain",img:"work/nahj.jpg",fit:"contain",bg:"#FFFFFF",fg:"#2B1A6B",gallery:["","",""],motif:"type",shots:[{src:"work/nj1.jpg",k:"tall",cap:{en:"On-site presenter video",ar:"فيديو من موقع العمل"}},{src:"work/nj2.jpg",k:"tall",cap:{en:"Construction detail shot",ar:"لقطة تفاصيل من الموقع"}},{src:"work/nj3.jpg",k:"tall",cap:{en:"Project site",ar:"موقع أحد المشاريع"}},{src:"work/nj4.jpg",k:"tall",cap:{en:"Brand title over architectural tilework",ar:"اسم العلامة على تفاصيل معمارية"}},{src:"work/nj5.jpg",k:"land",cap:{en:"In post: motion graphics",ar:"مرحلة الموشن غرافيك"}},{src:"work/nj6.jpg",k:"tall",cap:{en:"Site update: commercial building, Al-Jihad",ar:"متابعة من مشروع البناية التجارية — حي الجهاد"}},{src:"work/nj7.jpg",k:"tall",cap:{en:"Interior design post: a home office in Basra",ar:"منشور تصميم داخلي — مكتب لدار سكني في البصرة"}}],
+ title:{en:"Nahj Al-Rafidain: Building More Than Spaces",ar:"نهج الرافدين: نبني أكثر من مساحات"},
+ sub:{en:"Strategic marketing & brand development",ar:"تسويق استراتيجي وتطوير علامة"},
+ ind:{en:"Real estate development",ar:"التطوير العقاري"},
+ role:{en:"Marketing strategy · Brand development · Creative direction · Production management",ar:"الاستراتيجية التسويقية · تطوير العلامة · الإدارة الإبداعية · إدارة الإنتاج"},shot:{en:"Brand visuals",ar:"المحتوى البصري للعلامة"},
+ story:{en:{overview:["Nahj Al-Rafidain is a real estate development company specialising in residential and commercial buildings.","The project set a strategic marketing and creative direction to position it as a premium development brand, one that speaks to high-value audiences and attracts clients looking for sophisticated residential and commercial projects.","The aim was not just to promote construction services, but to build a distinctive brand that communicates quality, trust, architectural value and a higher standard of development."],
+   challenge:"Real estate development needs more than photos of buildings. The challenge was a brand identity and communication approach that set Nahj Al-Rafidain apart from conventional construction companies, and reached Class A audiences: people who value quality, architectural design, reliability, investment potential and professional execution.",
+   conceptH:"Building more than spaces.",
+   concept:"A big part of the project was defining how Nahj Al-Rafidain should look, feel and speak: creative concepts, photography ideas, visual storytelling and art direction guidelines, forming a visual language that matches a premium developer. Then directing the production team so those concepts became consistent visual content.",
+   strategyH:"The strategic approach",
+   strategy:[["Brand positioning","A clear position that reflects the company’s standards, capabilities and value in the market."],["Audience acquisition","Attracting qualified prospects genuinely interested in residential and commercial development, not just high volumes of general engagement."],["Premium communication","Professional messaging, sophisticated visuals and content that stress value, quality and trust for Class A audiences."]],
+   role:["Overall marketing strategy","Brand positioning & communication direction","Strategic & creative concepts","Photography concepts & creative briefs","Brand art direction","Visual identity & content direction","Managing & directing the production team","Audience acquisition strategy","Communication for Class A audiences"],
+   info:[["Client","Nahj Al-Rafidain Real Estate Development"],["Industry","Real estate development"],["Specialisation","Residential & commercial construction"],["Audience","Premium / Class A"],["Project type","Strategic marketing & brand development"],["Services","Marketing strategy · Brand positioning · Creative direction · Content strategy · Production management"]]},
+  ar:{overview:["نهج الرافدين شركة تطوير عقاري متخصصة في البناء السكني والمباني التجارية.","ركّز المشروع على وضع توجّه تسويقي وإبداعي استراتيجي يقدّم الشركة كعلامة تطوير عقاري راقية، قادرة على مخاطبة الجمهور عالي القيمة وجذب العملاء المهتمين بمشاريع سكنية وتجارية متميزة.","الهدف لم يكن الترويج لخدمات البناء فقط، بل بناء حضور مميز للعلامة يعكس الجودة والثقة والقيمة المعمارية ومستوى أعلى من التطوير."],
+   challenge:"التطوير العقاري يحتاج أكثر من عرض صور المباني. التحدي كان بناء هوية وأسلوب تواصل يميّزان نهج الرافدين عن شركات البناء التقليدية، ويصلان إلى جمهور الفئة A: من يقدّرون الجودة والتصميم المعماري والموثوقية والقيمة الاستثمارية والتنفيذ الاحترافي.",
+   conceptH:"نبني أكثر من مساحات.",
+   concept:"جزء كبير من المشروع كان تحديد كيف تبدو نهج الرافدين وكيف تتحدث: أفكار إبداعية، ومفاهيم تصوير، واتجاهات للسرد البصري، وإرشادات للتوجيه الفني، لتشكيل لغة بصرية تليق بشركة تطوير عقاري راقية. ثم إدارة فريق الإنتاج وتوجيهه لتتحوّل هذه الأفكار إلى محتوى بصري متّسق.",
+   strategyH:"المنهج الاستراتيجي",
+   strategy:[["تموضع العلامة","تموضع واضح يعكس معايير الشركة وقدراتها وقيمتها في السوق."],["استقطاب الجمهور","جذب عملاء محتملين مؤهلين ومهتمين فعلاً بالتطوير السكني والتجاري، بدل التركيز على كمّ كبير من التفاعل العام."],["تواصل راقٍ","رسائل احترافية، وتوجّه بصري متقن، ومحتوى يبرز القيمة والجودة والثقة لجمهور الفئة A."]],
+   role:["الاستراتيجية التسويقية الشاملة","تموضع العلامة واتجاه التواصل","المفاهيم الاستراتيجية والإبداعية","كتابة مفاهيم التصوير والبريفات الإبداعية","التوجيه الفني للعلامة","الهوية البصرية واتجاه المحتوى","إدارة فريق الإنتاج وتوجيهه","استراتيجية استقطاب الجمهور","تواصل موجّه لجمهور الفئة A"],
+   info:[["العميل","نهج الرافدين للتطوير العقاري"],["القطاع","التطوير العقاري"],["التخصص","البناء السكني والتجاري"],["الجمهور","الفئة الراقية / A"],["نوع المشروع","تسويق استراتيجي وتطوير علامة"],["الخدمات","الاستراتيجية التسويقية · تموضع العلامة · الإدارة الإبداعية · استراتيجية المحتوى · إدارة الإنتاج"]]}}});
+
+const ABOUT_IMG="";   // e.g. "about.jpg" — a candid shot at work
+const GALLERY=[
+ {img:"gallery/stage.jpg",tag:{en:"On stage",ar:"على المسرح"},cap:{en:"Speaking to a live audience",ar:"أمام جمهور مباشر"}},
+ {img:"gallery/booth.jpg",tag:{en:"Behind the mic",ar:"خلف المايك"},cap:{en:"A voice-over session — where it all began",ar:"جلسة تعليق صوتي — من هنا بدأت"}},
+ {img:"gallery/desk.jpg",tag:{en:"At the desk",ar:"على المكتب"},cap:{en:"Scripts start with pen and paper",ar:"السيناريو يبدأ بقلم وورقة"}},
+ {img:"gallery/set-direct.jpg",tag:{en:"On set",ar:"في موقع التصوير"},cap:{en:"Walking the cast through a scene",ar:"شرح المشهد للممثلين"}},
+ {img:"gallery/room.jpg",tag:{en:"The room",ar:"غرفة النقاش"},cap:{en:"Talking an idea through with the team",ar:"نقاش الفكرة مع الفريق"}},
+ {img:"gallery/studio.jpg",tag:{en:"Studio day",ar:"يوم تصوير"},cap:{en:"A green-screen shoot",ar:"تصوير على الشاشة الخضراء"}},
+ {img:"gallery/set-top.jpg",tag:{en:"Behind the camera",ar:"خلف الكاميرا"},cap:{en:"Setting up a shot with the crew",ar:"تجهيز لقطة مع الطاقم"}}];
+// Per-project detail fields (brief, idea, content, published link, results). Leave "" for placeholders.
+WORK.forEach(w=>{w.client??="";w.brief??="";w.idea??="";w.content??="";w.link??="";w.results??=""});
+
+const T = {
+ en:{who:"Hussain Ayal",menu:"Menu",n1:"Home",n2:"About",n3:"Expertise",n4:"Selected Work",n5:"Experience",n6:"Contact",
+  role:"CREATIVE & MARKETING STRATEGIST",h1a:"Strategy decides what to say.",h1b:"Creativity decides how it’s felt.",
+  st:"I combine strategic thinking with creative execution — from understanding the market and the audience, to the idea, the campaign, and the words that carry it.",cta1:"See selected work →",cta2:"Book a ticket",
+  phA:"Portrait goes here",phB:"Tap to preview your photo",slate:"SC. 01 — INT. WHERE IDEAS START",take:"TAKE 1",giant:"HUSSAIN",scroll:"SCROLL",
+  s2:"SC. 02 — INT. WHO I AM",abH:"Strategy and creativity,",abH2:"in the same head.",
+  about:["I’m Hussain. My career began in the world of sound — in voice-over and dubbing.", "That was my first real contact with communication and with expressing ideas. It taught me how a voice, a tone and a few words can carry a feeling, create an impression and leave a mark on an audience.", "Over time, my interest grew from voice performance into content creation and creative writing, and then into marketing — developing ideas and advertising campaigns.", "Making the message was no longer enough; I wanted to understand what sits behind it. Who is the audience? What moves them? How is the brand positioned? And what strategy gets the idea to land the right way?", "That shift took me across several fields: from writing content and scripts and developing creative concepts, to marketing planning and managing projects and campaigns.", "Today I combine creative sense with strategic thinking, and I approach every project from two angles: how do we think about the idea — and how do we turn it into work that has impact?"],
+  quote:"Growing professionally doesn’t mean staying inside one specialty. It means gathering the experience that gives you a wider view — and a greater ability to create value.",
+  facts:[["Started in", "Voice-over & dubbing"], ["Today", "Creative sense × strategic thinking"], ["Works in", "Arabic · English"]],
+  s3:"SC. 03 — INT. THE TOOLKIT",exH:"Five disciplines. One way of thinking.",exP:"Each feeds the next: research shapes the strategy, strategy shapes the idea, and the idea shapes every word, frame and campaign.",skills:"skills",
+  s4:"SC. 04 — INT. THE SCREENING ROOM",wkH:"Selected work",all:"All",wkNote:"Client names, publication status and results are shown only once confirmed. Fields marked “to complete” are placeholders.",
+  cats:{script:"Scripts",campaign:"Campaigns",social:"Social content",copy:"Advertising copy",lead:"Marketing leadership",media:"Documentary & voice"},
+  stat:{done:"Completed",published:"Published",progress:"In progress",concept:"Proposed concept","":"Status to confirm"},
+  fields:{client:"Brand / client",ind:"Industry",cat:"Category",brief:"The brief",idea:"The creative idea",role:"My role",content:"The content I wrote",link:"Final published work",results:"Results",status:"Status"},
+  todo:"To complete",pending:"Pending approval to name",verified:"Shown only when verified",open:"Open case",
+  s5:"SC. 05 — INT. HOW AN IDEA GETS WRITTEN",prH:"Six moves from brief to message.",prNote:"Illustrative walk-through written for this page — not a client project.",draft:"DRAFT",
+  s6:"SC. 06 — EXT. THE FIELDS I'VE WRITTEN FOR",brNote:"Brand names and logos appear here only after each one is confirmed and approved.",
+  inds:["Hospitality","Healthcare","Real estate","Travel","Retail & e-commerce","Legal services","Personal brands"],
+  s7:"SC. 07 — MONTAGE: THE JOURNEY SO FAR",jH:"How the range was built — one discipline at a time.",jNote:"Dates, roles and achievements are left as editable fields until verified.",yr:"Year — to add",
+  s8:"SC. 08 — EXT. A NEW PROJECT — DAY",ctH1:"Let's create something",ctH2:"meaningful.",ctP:"Have an idea, a project, or a story worth telling? Let's start a conversation.",ctSoon:"Contact channels will be listed here shortly.",
+  fN:"Your name",fT:"Project type",fM:"Tell me about the idea",fS:"Send via WhatsApp / email →",
+  types:["Marketing strategy","Creative strategy & concept","Campaign development","Advertising copy","TVC / video script","Content strategy","Social media content"],
+  season:"Season 2027 · Private screening",b1:"Pick your seat",b1h:"Each row is a month · each seat a week. Tap the one that suits your project.",scr:"SCREEN · HUSSAIN AYAL",wk:"Week",open:"Open",yours:"Yours",nextb:"Next →",backb:"← Back",
+  b2:"Your film",b2h:"What are we making together?",ptype:"Project type",bud:"Budget",buds:["To discuss","Under $1k","$1k – $5k","$5k +"],
+  b3:"The guest",b3h:"Who's coming to the screening? Name plus WhatsApp or email.",co:"Company (optional)",issue:"Issue my ticket",
+  b4:"You're on the list.",b4h:"Your ticket is ready. Send it, and I'll get back to you.",seatl:"Seat",film:"Film",again:"Book another",copy:"Copy ticket",sendW:"Send on WhatsApp →",sendE:"Send by email →",copied:"Ticket copied.",nocopy:"Copy isn't allowed here — select the text instead.",need:"Please add your name and a WhatsApp number or email.",sug:"SUGGESTED IMAGE",s55:"SC. 05B — B-ROLL: THE STAGE, THE SET, THE DESK",gH:"Where the ideas get made.",gNote:"Frames marked “Suggested image” show where your photos will go — replace them in GALLERY.",gal:["Storyboard / mood board","Behind the scenes","Final published piece"],abShot:"Candid shot at work — writing, planning or presenting",nochan:"Contact channels aren't live yet — please check back soon.",opened:"Opening your message app…",
+  foot:"© Hussain Ayal",top:"Back to the top ↑"},
+ ar:{who:"حسين عيال",menu:"القائمة",n1:"الرئيسية",n2:"عنّي",n3:"الخبرات",n4:"أعمال مختارة",n5:"المسيرة",n6:"تواصل",
+  role:"استراتيجي تسويق وإبداع",h1a:"الاستراتيجية تحدّد ماذا نقول.",h1b:"والإبداع يحدّد كيف يُحَسّ.",
+  st:"أجمع بين التفكير الاستراتيجي والتنفيذ الإبداعي — من فهم السوق والجمهور، إلى الفكرة والحملة والكلمات التي تحملها.",cta1:"شاهد الأعمال ←",cta2:"احجز تذكرة",
+  phA:"مكان الصورة الشخصية",phB:"اضغط لمعاينة صورتك",slate:"مشهد 01 — داخلي. حيث تبدأ الأفكار",take:"لقطة 1",giant:"حسين",scroll:"مرّر",
+  s2:"مشهد 02 — داخلي. من أنا",abH:"الاستراتيجية والإبداع،",abH2:"في رأس واحد.",
+  about:["أنا حسين، بدأت رحلتي المهنية من عالم الصوت، حيث كانت بدايتي في التعليق الصوتي والدوبلاج.", "كانت تلك التجربة أول احتكاك حقيقي لي بعالم التواصل والتعبير عن الأفكار؛ تعلّمت من خلالها كيف يمكن للصوت والنبرة والكلمات أن تنقل إحساساً، وتصنع انطباعاً، وتترك أثراً لدى الجمهور.", "ومع مرور الوقت، توسع اهتمامي من الأداء الصوتي إلى عالم صناعة المحتوى والكتابة الإبداعية، ثم إلى التسويق وتطوير الأفكار والحملات الإعلانية.", "لم أكتفِ بصناعة الرسالة، بل أصبحت مهتماً بفهم ما وراءها: من هو الجمهور؟ ما الذي يحرك اهتمامه؟ كيف تتموضع العلامة التجارية؟ وما الاستراتيجية التي تجعل الفكرة تصل بالشكل الصحيح؟", "هذا التحول قادني إلى العمل في مجالات متعددة، من كتابة المحتوى والسيناريوهات وتطوير المفاهيم الإبداعية، إلى التخطيط التسويقي وإدارة المشاريع والحملات.", "اليوم، أجمع بين الحس الإبداعي والتفكير الاستراتيجي، وأتعامل مع كل مشروع من زاويتين: كيف نفكر بالفكرة؟ وكيف نحولها إلى عمل مؤثر؟"],
+  quote:"أؤمن أن التطور المهني لا يعني البقاء ضمن تخصص واحد، بل اكتساب الخبرات التي تمنحك رؤية أوسع وقدرة أكبر على صناعة القيمة.",
+  facts:[["البداية", "التعليق الصوتي والدوبلاج"], ["اليوم", "حس إبداعي × تفكير استراتيجي"], ["لغات العمل", "العربية · الإنجليزية"]],
+  s3:"مشهد 03 — داخلي. صندوق الأدوات",exH:"خمسة تخصصات. وطريقة تفكير واحدة.",exP:"كل تخصص يغذّي الذي يليه: البحث يشكّل الاستراتيجية، والاستراتيجية تشكّل الفكرة، والفكرة تشكّل كل كلمة ولقطة وحملة.",skills:"مهارات",
+  s4:"مشهد 04 — داخلي. قاعة العرض",wkH:"أعمال مختارة",all:"الكل",wkNote:"أسماء العملاء وحالة النشر والنتائج تظهر فقط بعد تأكيدها. الحقول المعلَّمة «للإكمال» مؤقتة.",
+  cats:{script:"سيناريوهات",campaign:"حملات",social:"محتوى سوشيال",copy:"نصوص إعلانية",lead:"قيادة تسويقية",media:"وثائقي وصوت"},
+  stat:{done:"منجز",published:"منشور",progress:"قيد التنفيذ",concept:"فكرة مقترحة","":"الحالة بانتظار التأكيد"},
+  fields:{client:"العلامة / العميل",ind:"القطاع",cat:"التصنيف",brief:"الموجز",idea:"الفكرة الإبداعية",role:"دوري",content:"المحتوى الذي كتبته",link:"العمل المنشور",results:"النتائج",status:"الحالة"},
+  todo:"للإكمال",pending:"بانتظار الموافقة على ذكر الاسم",verified:"تُعرض فقط بعد التحقق",open:"افتح العمل",
+  s5:"مشهد 05 — داخلي. كيف تُكتب الفكرة",prH:"ست خطوات من الموجز إلى الرسالة.",prNote:"مثال توضيحي كُتب لهذه الصفحة — ليس مشروع عميل.",draft:"مسودة",
+  s6:"مشهد 06 — خارجي. المجالات التي كتبت لها",brNote:"أسماء العلامات وشعاراتها تظهر هنا فقط بعد تأكيد كل منها والموافقة عليها.",
+  inds:["الضيافة","الرعاية الصحية","العقارات","السفر","التجزئة والتجارة الإلكترونية","الخدمات القانونية","العلامات الشخصية"],
+  s7:"مشهد 07 — مونتاج: الرحلة حتى الآن",jH:"كيف تشكّل هذا المدى — تخصصاً بعد تخصص.",jNote:"التواريخ والمناصب والإنجازات تبقى حقولاً قابلة للتعديل حتى يتم التحقق منها.",yr:"السنة — تُضاف",
+  s8:"مشهد 08 — خارجي. مشروع جديد — نهار",ctH1:"لنصنع شيئاً",ctH2:"ذا معنى.",ctP:"لديك فكرة، أو مشروع، أو قصة تستحق أن تُروى؟ لنبدأ الحديث.",ctSoon:"ستُضاف قنوات التواصل هنا قريباً.",
+  fN:"اسمك",fT:"نوع المشروع",fM:"حدّثني عن الفكرة",fS:"أرسل عبر واتساب / البريد ←",
+  types:["استراتيجية تسويقية","استراتيجية وفكرة إبداعية","تطوير حملة","نصوص إعلانية","سيناريو إعلان / فيديو","استراتيجية محتوى","محتوى سوشيال ميديا"],
+  season:"موسم 2027 · عرض خاص",b1:"اختر مقعدك",b1h:"كل صف شهر · وكل مقعد أسبوع. اختر ما يناسب مشروعك.",scr:"الشاشة · حسين عيال",wk:"أسبوع",open:"متاح",yours:"مقعدك",nextb:"التالي ←",backb:"→ رجوع",
+  b2:"فيلمك",b2h:"ماذا سنصنع معاً؟",ptype:"نوع المشروع",bud:"الميزانية",buds:["للنقاش","أقل من 1000$","1000$ – 5000$","5000$ فأكثر"],
+  b3:"الضيف",b3h:"من سيحضر العرض؟ الاسم مع واتساب أو بريد إلكتروني.",co:"الشركة (اختياري)",issue:"أصدر تذكرتي",
+  b4:"اسمك في القائمة.",b4h:"تذكرتك جاهزة. أرسلها وسأعود إليك.",seatl:"المقعد",film:"الفيلم",again:"احجز تذكرة أخرى",copy:"انسخ التذكرة",sendW:"أرسل عبر واتساب ←",sendE:"أرسل بالبريد ←",copied:"تم نسخ التذكرة.",nocopy:"النسخ غير متاح هنا — حدّد النص يدوياً.",need:"أضف اسمك ورقم واتساب أو بريداً إلكترونياً.",sug:"صورة مقترحة",s55:"مشهد 05ب — لقطات: المسرح، موقع التصوير، المكتب",gH:"حيث تُصنع الأفكار.",gNote:"الإطارات المعلَّمة «صورة مقترحة» توضح أين ستوضع صورك — استبدلها في GALLERY.",gal:["ستوري بورد / لوحة مزاج","كواليس العمل","العمل المنشور النهائي"],abShot:"لقطة عفوية أثناء العمل — كتابة أو تخطيط أو عرض",nochan:"قنوات التواصل غير مفعّلة بعد — عد قريباً.",opened:"جارٍ فتح تطبيق الرسائل…",
+  foot:"© حسين عيال",top:"العودة للأعلى ↑"}
+};
+// Five core disciplines — [name, one-line meaning, skills, short label for the hero index]
+const EXP = [
+ {en:["Marketing & Strategic Thinking","Reading the market and the audience, and deciding where a brand should stand.",["Marketing Strategy","Strategic Planning","Audience Research & Analysis","Competitor Analysis","Brand Positioning","Marketing Campaign Planning","Marketing Communication","Market Understanding"],"Strategy"],
+  ar:["التسويق والتفكير الاستراتيجي","قراءة السوق والجمهور، وتحديد أين يجب أن تقف العلامة التجارية.",["الاستراتيجية التسويقية","التخطيط الاستراتيجي","بحث الجمهور وتحليله","تحليل المنافسين","تموضع العلامة التجارية","تخطيط الحملات التسويقية","الاتصال التسويقي","فهم السوق"],"الاستراتيجية"]},
+ {en:["Creative Strategy & Development","Turning a strategic direction into an idea people remember.",["Creative Strategy","Creative Concept Development","Campaign Ideation","Creative Direction","Storytelling Development","Advertising Concepts","Brand Narratives","Visual Communication Concepts"],"Creative"],
+  ar:["الاستراتيجية الإبداعية والتطوير","تحويل الاتجاه الاستراتيجي إلى فكرة يتذكرها الناس.",["الاستراتيجية الإبداعية","تطوير المفاهيم الإبداعية","توليد أفكار الحملات","الإدارة الإبداعية","تطوير السرد القصصي","المفاهيم الإعلانية","سرديات العلامة التجارية","مفاهيم التواصل البصري"],"الإبداع"]},
+ {en:["Content & Copywriting","The words that carry the idea — sharp enough to work in a headline, deep enough to build a brand.",["Content Strategy","Content Writing","Copywriting","Advertising Copywriting","Brand Messaging","Social Media Content","Promotional Content","Storytelling"],"Content"],
+  ar:["المحتوى وكتابة النصوص","الكلمات التي تحمل الفكرة — حادّة بما يكفي لعنوان، وعميقة بما يكفي لبناء علامة.",["استراتيجية المحتوى","كتابة المحتوى","كتابة النصوص","كتابة الإعلانات","رسائل العلامة التجارية","محتوى السوشيال ميديا","المحتوى الترويجي","السرد القصصي"],"المحتوى"]},
+ {en:["Advertising & Scriptwriting","Ideas with a running time — written to be seen, heard and felt.",["Commercial Scriptwriting","TVC Development","Video Scriptwriting","Advertising Campaign Concepts","Promotional Video Development","Dialogue Writing","Creative Narratives"],"Scripts"],
+  ar:["الإعلان وكتابة السيناريو","أفكار لها زمن عرض — مكتوبة لتُرى وتُسمع وتُحَسّ.",["كتابة السيناريو التجاري","تطوير الإعلانات التلفزيونية","كتابة سيناريو الفيديو","مفاهيم الحملات الإعلانية","تطوير الفيديو الترويجي","كتابة الحوار","السرديات الإبداعية"],"السيناريو"]},
+ {en:["Project & Campaign Management","Carrying the idea intact from the brief to the screen.",["Creative Project Management","Campaign Development & Execution","Content Production Planning","Team Coordination","Project Development","Creative Workflow Management"],"Campaigns"],
+  ar:["إدارة المشاريع والحملات","إيصال الفكرة سليمة من الموجز حتى الشاشة.",["إدارة المشاريع الإبداعية","تطوير الحملات وتنفيذها","تخطيط إنتاج المحتوى","تنسيق الفرق","تطوير المشاريع","إدارة سير العمل الإبداعي"],"الحملات"]}
+];
+const STEPS = [
+ {en:["Understand","The brand, audience, objective and the real communication challenge.",[["old","Brief: “We need a lunch ad.”"],["","A riverside restaurant wants families at lunch — not only at dinner."]],"Who decides lunch? Usually the person who plans the family's day."],
+  ar:["الفهم","العلامة والجمهور والهدف وتحدي التواصل الحقيقي.",[["old","الموجز: «نريد إعلاناً للغداء.»"],["","مطعم على النهر يريد العوائل وقت الغداء — لا العشاء فقط."]],"من يقرر الغداء؟ غالباً الشخص الذي يخطط ليوم العائلة."]},
+ {en:["Research","The market, audience behaviour, competitors and insight.",[["old","Everyone advertises their menu."],["","Lunch in the city is rushed and indoors. The river is the one thing nearby that slows people down."]],"Insight found: people don't lack food at noon — they lack time."],
+  ar:["البحث","السوق وسلوك الجمهور والمنافسين والرؤى.",[["old","الجميع يعلن عن قائمة الطعام."],["","الغداء في المدينة مستعجل وداخل الجدران. والنهر هو الشيء الوحيد القريب الذي يبطّئ الناس."]],"الرؤية: الناس لا ينقصهم الأكل ظهراً — ينقصهم الوقت."]},
+ {en:["Concept","The central idea and the creative direction.",[["old","Best lunch in town."],["now","Lunch isn't a meal here. It's the afternoon you get back."]],"One idea, strong enough to carry a film, a post and a sign."],
+  ar:["الفكرة","الفكرة المركزية والاتجاه الإبداعي.",[["old","أطيب غداء في المدينة."],["now","الغداء هنا ليس وجبة. إنه العصرية التي تستعيدها."]],"فكرة واحدة قوية تكفي لتحمل فيلماً ومنشوراً ولافتة."]},
+ {en:["Write","Turning the idea into words, messages and scripts.",[["old","Come enjoy lunch by the river!"],["now","Take the long way to lunch."]],"Fewer words. The river does the rest."],
+  ar:["الكتابة","تحويل الفكرة إلى كلمات ورسائل وسيناريوهات.",[["old","تعالوا استمتعوا بالغداء على النهر!"],["now","خذ الطريق الأطول إلى الغداء."]],"كلمات أقل، والنهر يكمل الباقي."]},
+ {en:["Develop","Refining and adapting the idea to every format.",[["","Film: one family, one table, light moving across the water — no cut faster than the river."],["","Post: a clock with no hands over the table."]],"Same idea, different lengths."],
+  ar:["التطوير","صقل الفكرة وتكييفها لكل صيغة.",[["","الفيلم: عائلة واحدة، طاولة واحدة، ضوء يتحرك على الماء — ولا قطع أسرع من النهر."],["","المنشور: ساعة بلا عقارب فوق الطاولة."]],"الفكرة نفسها، بأطوال مختلفة."]},
+ {en:["Connect","Making sure the message lands with the people it's for.",[["now","Lunch, by the water."],["","Said once. Said slowly."]],"The test: would the person who plans the family's day feel invited?"],
+  ar:["التواصل","التأكد من أن الرسالة تصل إلى من كُتبت لهم.",[["now","غداك... على الماي."],["","تُقال مرة واحدة. وببطء."]],"الاختبار: هل سيشعر من يخطط ليوم العائلة أنه مدعو؟"]}
+];
+const JOURNEY = [
+ {en:["Voice-over & dubbing", "Where it started: learning how voice, tone and words carry a feeling and leave a mark."],ar:["التعليق الصوتي والدوبلاج", "البداية: تعلّم كيف ينقل الصوت والنبرة والكلمات إحساساً ويترك أثراً."]},
+ {en:["Content & creative writing", "From performing words to writing them — content, copy and stories."],ar:["صناعة المحتوى والكتابة الإبداعية", "من أداء الكلمات إلى كتابتها — محتوى ونصوص وقصص."]},
+ {en:["Scripts & creative concepts", "Writing for the screen, and developing the ideas behind campaigns."],ar:["السيناريوهات والمفاهيم الإبداعية", "الكتابة للشاشة، وتطوير الأفكار التي تقف خلف الحملات."]},
+ {en:["Marketing & strategy", "Asking what sits behind the message: audience, motivation, positioning and strategy."],ar:["التسويق والاستراتيجية", "السؤال عمّا وراء الرسالة: الجمهور، وما يحرّكه، والتموضع، والاستراتيجية."]},
+ {en:["Projects & campaigns", "Marketing planning, and managing projects and campaigns from plan to delivery."],ar:["المشاريع والحملات", "التخطيط التسويقي، وإدارة المشاريع والحملات من الخطة إلى التنفيذ."]},
+ {en:["Today: creative × strategic", "Every project from two angles — how we think about the idea, and how we turn it into impact."],ar:["اليوم: إبداع × استراتيجية", "كل مشروع من زاويتين — كيف نفكر بالفكرة، وكيف نحولها إلى عمل مؤثر."]}
+];
+// Optional verified dates for JOURNEY, same order: ["2018–2021", ...]
+const JOURNEY_YEARS = [];
+
+
+WORK.splice(3,0,{cat:"lead",status:"done",videos:[{url:"https://www.instagram.com/reel/DCo1jijo6Ll/",poster:"work/v-km1.jpg",pos:"40% 40%",title:{en:"Clinic introduction film",ar:"فيديو تعريفي للعيادة"},role:{en:["Concept","Direction","Production crew supervision"],ar:["كتابة الفكرة","الإخراج","الإشراف على فريق الإنتاج"]}},{url:"https://www.instagram.com/reel/DCwpr-Ao8EK/",poster:"work/v-km2.jpg",pos:"50% 40%",title:{en:"Why you should get dental implants",ar:"ليش لازم تزرع أسنانك؟"},role:{en:["Concept","Direction","Production crew supervision"],ar:["كتابة الفكرة","الإخراج","الإشراف على فريق الإنتاج"]}},{url:"https://www.instagram.com/reel/DC4Tjwdo16H/",poster:"work/v-km3.jpg",pos:"50% 40%",title:{en:"Straighten your teeth, without braces",ar:"تكدر تسوي تقويم… بس بدون تقويم"},role:{en:["Concept","Direction","Production crew supervision"],ar:["كتابة الفكرة","الإخراج","الإشراف على فريق الإنتاج"]}},{url:"https://www.instagram.com/reel/DDClFS6IH18/",poster:"work/v-km4.jpg",pos:"55% 45%",title:{en:"“My gums hurt”",ar:"لثتي توجعني"},role:{en:["Concept","Direction","Production crew supervision"],ar:["كتابة الفكرة","الإخراج","الإشراف على فريق الإنتاج"]}},{url:"https://www.instagram.com/reel/DDcios_tOsE/",poster:"work/v-km5.jpg",pos:"50% 40%",title:{en:"The stubborn tooth",ar:"السن العنيد"},role:{en:["Concept","Direction","Production crew supervision"],ar:["كتابة الفكرة","الإخراج","الإشراف على فريق الإنتاج"]}},{url:"https://www.instagram.com/reel/DHjLD8noAEt/",poster:"work/v-km6.jpg",pos:"55% 40%",title:{en:"Why cosmetic dentistry matters",ar:"ليش لازم تسوي تجميل لأسنانك؟"},role:{en:["Concept","Direction","Production crew supervision"],ar:["كتابة الفكرة","الإخراج","الإشراف على فريق الإنتاج"]}},{url:"https://www.instagram.com/reel/DH3pAWRIZmJ/",poster:"work/v-km7.jpg",pos:"50% 45%",title:{en:"If you break a tooth in an accident",ar:"إذا انكسر سنّك بحادث"},role:{en:["Concept","Direction","Production crew supervision"],ar:["كتابة الفكرة","الإخراج","الإشراف على فريق الإنتاج"]}},{url:"https://www.instagram.com/reel/DT8gmLOD7Ik/",poster:"work/v-km8.jpg",pos:"55% 40%",title:{en:"Who is Dr. Mina?",ar:"منو هي الدكتورة مينا؟"},role:{en:["Concept","Direction","Production crew supervision"],ar:["كتابة الفكرة","الإخراج","الإشراف على فريق الإنتاج"]}}],client:"Karma Dental Clinic",img:"work/karma.png",fit:"contain",bg:"#2A2420",fg:"#D9B89B",gallery:["","",""],motif:"type",shots:[{src:"work/km1.jpg",k:"tall",cap:{en:"From the clinic video: the doctor on camera",ar:"من فيديو العيادة — الطبيبة أمام الكاميرا"}},{src:"work/km2.jpg",k:"tall",cap:{en:"Behind the scenes: lighting the set",ar:"كواليس — تجهيز الإضاءة"}},{src:"work/km3.jpg",k:"tall",cap:{en:"In the edit",ar:"مرحلة المونتاج"}}],
+ title:{en:"Karma Dental: Creating Confidence",ar:"كارما لطب الأسنان: صناعة الثقة"},
+ sub:{en:"Integrated healthcare marketing",ar:"تسويق صحي متكامل"},
+ ind:{en:"Healthcare · Dentistry",ar:"رعاية صحية · طب أسنان"},
+ role:{en:"Marketing strategy · Brand development · Creative direction · Social media",ar:"الاستراتيجية التسويقية · تطوير العلامة · الإدارة الإبداعية · السوشيال ميديا"},shot:{en:"Clinic content",ar:"محتوى العيادة"},
+ story:{en:{overview:["Karma Dental Clinic is a dental brand specialising in treatments and aesthetic dentistry.","The project built an integrated marketing approach to strengthen the clinic’s digital presence, explain its services clearly, and position its treatments around what patients actually need and expect.","It focused on two services: cosmetic fillings (composite bonding) and clear aligners. Instead of conventional medical promotion, the work turned dental services into communication that is easy to understand, engaging and persuasive."],
+   challenge:"Marketing dental care takes more than listing procedures. Patients need to understand a treatment’s value, feel confident about the clinic and trust the expertise behind it before they decide. The challenge was a strategy that simplifies complex treatments, shows their aesthetic and practical value, and builds a stronger connection with future patients.",
+   conceptH:"Medical content people actually want to watch.",
+   concept:"Treatments were presented through professional visual storytelling and clear language: creative concepts, ad scripts, photo and video ideas and one consistent visual direction. Then the whole process was managed from concept to execution, coordinating and directing the production team and keeping every piece consistent, without losing the professional and educational tone.",
+   strategyH:"Marketing strategy",
+   strategy:[["Service positioning","Clear messages for composite bonding and clear aligners, showing their aesthetic and functional benefits."],["Audience communication","Content that answers patients’ questions, concerns and motivations when they consider treatment."],["Educational content","Turning dental information into accessible content that helps people make informed decisions."],["Digital presence","A consistent social media approach that supports recognition, engagement and new patients."]],
+   role:["Marketing strategy","Brand positioning & communication direction","Service-specific strategies","Ad concepts & content ideas","Video scripts & creative briefs","Photography & visual concepts","Creative direction","Social media management","Directing the production team","Supervising content execution"],
+   info:[["Client","Karma Dental Clinic"],["Industry","Healthcare · Dentistry"],["Specialisation","Cosmetic dentistry & orthodontics"],["Key services","Composite bonding · Clear aligners"],["Project type","Integrated healthcare marketing"],["Services","Marketing strategy · Brand positioning · Creative direction · Content strategy · Social media · Production management"]]},
+  ar:{overview:["عيادة كارما علامة متخصصة في علاج الأسنان وطب الأسنان التجميلي.","ركّز المشروع على بناء منهج تسويقي متكامل يقوّي حضور العيادة الرقمي، ويشرح خدماتها بوضوح، ويقدّم علاجاتها بطريقة تلامس احتياجات المرضى وتوقعاتهم.","التركيز كان على خدمتين: الحشوات التجميلية (Composite Bonding) والتقويم الشفاف. وبدل المحتوى الطبي الترويجي التقليدي، تحوّلت الخدمات إلى تواصل مفهوم وجذّاب ومقنع."],
+   challenge:"تسويق طب الأسنان يحتاج أكثر من عرض العلاجات وسرد الإجراءات. المريض يحتاج أن يفهم قيمة العلاج، ويثق بالعيادة وبالخبرة التي وراءه قبل أن يقرر. التحدي كان استراتيجية تبسّط العلاجات المعقدة، وتُبرز قيمتها الجمالية والعملية، وتبني علاقة أقوى مع المرضى المحتملين.",
+   conceptH:"محتوى طبي يحب الناس يشاهدونه.",
+   concept:"قُدّمت العلاجات عبر سرد بصري احترافي ولغة واضحة: أفكار إبداعية، وسكربتات إعلانية، وأفكار تصوير وفيديو، واتجاه بصري موحّد. ثم أُديرت العملية كاملة من الفكرة إلى التنفيذ، بتنسيق فريق الإنتاج وتوجيهه والحفاظ على اتساق كل المحتوى، دون أن يفقد طابعه المهني والتثقيفي.",
+   strategyH:"الاستراتيجية التسويقية",
+   strategy:[["تموضع الخدمات","رسائل واضحة للحشوات التجميلية والتقويم الشفاف تُبرز فوائدهما الجمالية والوظيفية."],["التواصل مع الجمهور","محتوى يجيب عن أسئلة المرضى ومخاوفهم ودوافعهم عند التفكير بالعلاج."],["المحتوى التثقيفي","تحويل المعلومة الطبية إلى محتوى سهل يساعد الناس على اتخاذ قرار واعٍ."],["الحضور الرقمي","أسلوب ثابت على منصات التواصل يدعم معرفة العلامة والتفاعل واستقطاب المرضى."]],
+   role:["الاستراتيجية التسويقية","تموضع العلامة واتجاه التواصل","استراتيجيات خاصة بكل خدمة","أفكار إعلانية وأفكار محتوى","كتابة سكربتات الفيديو والبريفات","مفاهيم التصوير والبصريات","الإدارة الإبداعية","إدارة منصات التواصل","إدارة فريق الإنتاج وتوجيهه","الإشراف على تنفيذ المحتوى"],
+   info:[["العميل","عيادة كارما لطب الأسنان"],["القطاع","رعاية صحية · طب أسنان"],["التخصص","طب الأسنان التجميلي والتقويم"],["الخدمات الرئيسية","الحشوات التجميلية · التقويم الشفاف"],["نوع المشروع","تسويق صحي متكامل"],["الخدمات","الاستراتيجية التسويقية · تموضع العلامة · الإدارة الإبداعية · استراتيجية المحتوى · السوشيال ميديا · إدارة الإنتاج"]]}}});
+for(let i=WORK.length-1;i>=0;i--)if(WORK[i].status!=="done")WORK.splice(i,1);
+
+/* ================= engine ================= */
+const $=s=>document.querySelector(s), esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+Object.assign(T.en,{hint:"↙ move through my name",prE:"The method",rE:"B-roll",prDrag:"Drag the dial →",eA:"brief",eB:"message",drag:"grab one & move it around ✋",gNote3:"Real moments from the work — grab any photo and move it.",ph:"your photo here",ctP:"Have an idea, a project, or a story worth telling? Pick a seat — let's start a conversation.",foot:"© Hussain Ayal — Creative & Marketing Strategist",ring:"VOICE ✦ IDEAS ✦ CONTENT ✦ STRATEGY ✦ CAMPAIGNS ✦ ",slotA:"I turn",slotB:"into",sa:["a brief","an insight","strategy","an idea"],sb:["campaigns.","stories.","movement.","meaning."],written:"Written by Hussain Ayal",view:"VIEW"});
+Object.assign(T.ar,{hint:"↙ حرّك المؤشر فوق اسمي",prE:"المنهج",rE:"لقطات",prDrag:"اسحب المؤشر ←",eA:"الموجز",eB:"الرسالة",drag:"امسك صورة وحرّكها ✋",gNote3:"لحظات حقيقية من العمل — امسك أي صورة وحرّكها.",ph:"صورتك هنا",ctP:"لديك فكرة، أو مشروع، أو قصة تستحق أن تُروى؟ اختر مقعدك — ولنبدأ الحديث.",foot:"© حسين عيال — استراتيجي تسويق وإبداع",ring:"صوت ✦ أفكار ✦ محتوى ✦ استراتيجية ✦ حملات ✦ ",slotA:"أحوّل",slotB:"إلى",sa:["الموجز","الرؤية","الاستراتيجية","الفكرة"],sb:["حملات.","قصص.","حركة.","معنى."],written:"كتابة حسين عيال",view:"افتح"});
+let L="en",filter="all",step=0,cur=0;
+try{const s=localStorage.getItem("hp-lang");if(s==="ar"||s==="en")L=s}catch(e){}
+const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches,fine=matchMedia("(pointer:fine)").matches,rtl=()=>L==="ar";
+const PAL=[["#2234FF","#F2EFE8"],["#FF5B2E","#0B0B0F"],["#C9C3FF","#0B0B0F"],["#0B0B0F","#F2EFE8"],["#F2EFE8","#0B0B0F"]];
+const SC={done:"#2f9e5b",published:"#2234FF",progress:"#e6a100",concept:"#FF5B2E","":"#8a8a95"};
+const SHAPES=[c=>`<circle cx="230" cy="90" r="120" fill="${c}" opacity=".9"/>`,c=>`<path d="M300 0v300A300 300 0 0 1 0 0z" fill="${c}" opacity=".9" transform="translate(0 40)"/>`,c=>`<g fill="${c}">${[0,1,2,3,4,5,6].map(i=>`<rect x="${i*46}" y="0" width="22" height="400" opacity=".85"/>`).join("")}</g>`,c=>`<path d="M150 20l28 86h90l-73 53 28 86-73-53-73 53 28-86-73-53h90z" fill="${c}" transform="translate(40 30) scale(1.1)"/>`,c=>`<g fill="${c}">${[0,1,2,3].flatMap(r=>[0,1,2,3].map(k=>`<circle cx="${50+k*70}" cy="${40+r*70}" r="${(r+k)%2?24:10}"/>`)).join("")}</g>`];
+function cover(w,i){const [c1,c2]=w.bg?[w.bg,w.fg||"#0B0B0F"]:PAL[i%5],[a]=PAL[(i+1)%5];return `<div class="cov${w.fit?" fit":""}" style="--c1:${c1};--c2:${c2}">${w.img?`<img src="${esc(w.img)}" alt="">`:`<svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${SHAPES[i%5](a)}</svg>`}<small>${esc(T[L].cats[w.cat])}</small><b>${esc(w.title[L])}</b></div>`}
+function frameP(img,cap){return `<div class="ph">${img?`<img src="${esc(img)}" alt="">`:esc(cap)}</div>`}
+const VIZ=[
+ ()=>`<div class="vz radar" aria-hidden="true"><i class="rc" style="inset:0"></i><i class="rc" style="inset:17%"></i><i class="rc" style="inset:34%"></i><i class="rx"></i><i class="sw"></i><b style="left:28%;top:30%;--d:.2s"></b><b style="left:66%;top:22%;--d:1.1s"></b><b style="left:58%;top:70%;--d:2s"></b><b style="left:22%;top:64%;--d:2.6s"></b></div>`,
+ ()=>`<div class="vz burst" aria-hidden="true"><svg viewBox="0 0 200 200"><g class="rays">${Array.from({length:16},(_,k)=>`<line x1="100" y1="100" x2="100" y2="6" transform="rotate(${k*22.5} 100 100)" style="--k:${k}"/>`).join("")}</g><path class="st" d="M100 30l17 53 53 17-53 17-17 53-17-53-53-17 53-17z"/></svg>${[[12,18],[80,12],[88,78],[18,84],[50,4]].map(([x,y],k)=>`<i style="left:${x}%;top:${y}%;--k:${k}">✦</i>`).join("")}</div>`,
+ ()=>`<div class="vz type" aria-hidden="true">${[92,70,84,46,78,60].map((w,k)=>`<i style="--w:${w}%;--k:${k}"></i>`).join("")}<b></b></div>`,
+ ()=>`<div class="vz film" aria-hidden="true"><div class="fs">${Array.from({length:12},(_,k)=>`<i style="--h:${[0,30,200,250,330,15][k%6]}"></i>`).join("")}</div><span class="play"></span></div>`,
+ ()=>`<div class="vz bars" aria-hidden="true">${[28,46,38,62,74,92].map((h,k)=>`<i style="--h:${h}%;--k:${k}"></i>`).join("")}<svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M4 86 L22 70 L40 76 L58 50 L76 38 L96 10"/><path d="M84 10 L96 10 L96 22"/></svg></div>`];
+let cardIO=null;
+function render(){
+ const t=T[L],h=document.documentElement;h.lang=L;h.dir=rtl()?"rtl":"ltr";
+ document.querySelectorAll("[data-i]").forEach(el=>{const v=t[el.dataset.i];if(typeof v==="string")el.textContent=v});
+ $("#langBtn").textContent=rtl()?"English":"العربية";$("#langBtn").lang=rtl()?"en":"ar";
+ document.title=rtl()?"حسين عيال — استراتيجي تسويق وإبداع":"Hussain Ayal — Creative & Marketing Strategist";
+ $("#ringT").textContent=t.ring+t.ring.slice(0,rtl()?0:0);
+ const w1=EXP.flatMap(e=>[e[L][3]]),w2=EXP.flatMap(e=>e[L][2].slice(0,2));
+ $("#mq1").innerHTML=[...w1,...w1,...w1,...w1].map(x=>`<span>${esc(x)}</span>`).join("");
+ $("#mq2").innerHTML=[...w2,...w2].map(x=>`<span>${esc(x)}</span>`).join("");
+ $("#slot").innerHTML=`${esc(t.slotA)} <span class="sw a">${t.sa.map((x,i)=>`<span class="${i?"wait":""}">${esc(x)}</span>`).join("")}</span><br>${esc(t.slotB)} <span class="sw b">${t.sb.map((x,i)=>`<span class="${i?"wait":""}">${esc(x)}</span>`).join("")}</span>`;
+ $("#abP").innerHTML=t.about.map(p=>`<p>${esc(p)}</p>`).join("");
+ $("#quote").textContent=t.quote;
+ $("#facts").innerHTML=t.facts.map(f=>`<span><small>${esc(f[0])}</small>${esc(f[1])}</span>`).join("");
+ const SH=["M100 0l29 71 71 29-71 29-29 71-29-71L0 100l71-29z","M100 0a100 100 0 1 0 0 200 100 100 0 1 0 0-200m0 50a50 50 0 1 1 0 100 50 50 0 1 1 0-100","M0 0h200v200H0z","M100 0l100 173H0z","M0 100a100 100 0 0 1 200 0z"];
+ $("#cards").innerHTML=EXP.map((e,i)=>{const [n,d,s]=e[L];const dg=(v,k)=>`<span class="dg"><i style="--t:${v+10};--k:${k}">${"01234567890123456789".split("").map(x=>`<b>${x}</b>`).join("")}</i></span>`;return `<article class="card" style="--i:${i}">${VIZ[i]()}<div class="ci"><span class="num" aria-label="0${i+1}">${dg(0,0)}${dg(i+1,1)}</span><h3>${n.split(" ").map((w,k)=>`<span class="w" style="--k:${k}">${esc(w)}</span>`).join(" ")}</h3><p>${esc(d)}</p></div><ul>${s.map((x,k)=>`<li style="--k:${k}"><span>${esc(x)}</span></li>`).join("")}</ul></article>`}).join("");
+ cardIO&&document.querySelectorAll(".card").forEach(c=>cardIO.observe(c));
+const NM={"Kaka Samir":{en:"Kaka Samir",ar:"كاكا سمير"},"Qalaat Al-Raed":{en:"Qalaat Al-Raed",ar:"قلعة الرائد"},"Pixel Pioneer":{en:"Pixel Pioneer",ar:"بكسل بايونير"},"Sumer United Bank":{en:"Sumer United Bank",ar:"مصرف سومر المتحد"},"Betaqati":{en:"Betaqati",ar:"بطاقتي"},"Nahj Al-Rafidain":{en:"Nahj Al-Rafidain",ar:"نهج الرافدين"},"Karma Dental Clinic":{en:"Karma Dental Clinic",ar:"عيادة كارما لطب الأسنان"},"Harrayr":{en:"Harrayr",ar:"حراير"},"Samarra Satellite Channel":{en:"Samarra TV",ar:"قناة سامراء"}};
+ const cats=[...new Set(WORK.map(w=>w.cat))];
+ $("#filt").innerHTML=[["all",t.all],...cats.map(c=>[c,t.cats[c]])].map(([k,v])=>`<button data-f="${k}" aria-pressed="${filter===k}">${esc(v)}</button>`).join("");
+ $("#wl").innerHTML=WORK.map((w,i)=>({w,i})).filter(o=>o.w.img&&o.w.status==="done").map(({w,i},n)=>`<li style="--n:${n}"><button data-c="${i}" aria-label="${esc(t.open)}: ${esc(NM[w.client]?NM[w.client][L]:w.client)}"><span class="tile" style="--tb:${w.bg||"#F2EFE8"}"><img src="${esc(w.img)}" alt="" loading="lazy"><i aria-hidden="true">↗</i></span><span class="nm">${esc(NM[w.client]?NM[w.client][L]:w.client)}</span></button></li>`).join("");
+ renderStage();
+ $("#ticks").innerHTML=STEPS.map((s,i)=>`<button data-k="${i}" class="${i===step?"on":""}">${esc(s[L][0])}</button>`).join("");
+ renderTable();
+ const IC=[["#2234FF","#F2EFE8"],["#FF5B2E","#0B0B0F"],["#C9C3FF","#0B0B0F"],["#F2EFE8","#0B0B0F"]];
+ $("#inds").innerHTML=t.inds.map((x,i)=>`<li style="--i:${i};--r:${[-4,3,-2,5,-5,2,-3][i%7]}deg;--c:${IC[i%4][0]};--t:${IC[i%4][1]}">${esc(x)}</li>`).join("");
+ $("#tl").innerHTML=JOURNEY.map((j,i)=>{const y=JOURNEY_YEARS[i];return `<li class="rv"><div class="row"><span class="n">0${i+1}</span><span class="yr">${esc(y||t.yr)}</span><h3>${esc(j[L][0])}</h3><p>${esc(j[L][1])}</p></div></li>`}).join("");
+ const wv=`${t.ctH1} <em>${t.ctH2}</em>`;$("#wave").innerHTML=rtl()?`${esc(t.ctH1)} <em>${esc(t.ctH2)}</em>`:[...t.ctH1].map(c=>c===" "?" ":`<span>${esc(c)}</span>`).join("")+" <em>"+[...t.ctH2].map(c=>`<span>${esc(c)}</span>`).join("")+"</em>";
+ const LK=[["Email",CONFIG.email,CONFIG.email&&"mailto:"+CONFIG.email],["Phone",CONFIG.phone,CONFIG.phone&&"tel:"+CONFIG.phone.replace(/\s/g,"")],["WhatsApp",CONFIG.whatsapp&&("+"+CONFIG.whatsapp).replace(/^\+964(\d{3})(\d{3})(\d{4})$/,"+964 $1 $2 $3"),CONFIG.whatsapp&&"https://wa.me/"+CONFIG.whatsapp],["LinkedIn",CONFIG.linkedin&&CONFIG.linkedin.replace(/^https?:\/\/(www\.)?/,""),CONFIG.linkedin],["Instagram",CONFIG.instagram&&CONFIG.instagram.replace(/^https?:\/\/(www\.)?/,""),CONFIG.instagram],...CONFIG.other.map(o=>[o.label,o.url.replace(/^https?:\/\//,""),o.url])].filter(x=>x[1]);
+ $("#links").innerHTML=LK.map(([a,b,u])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener"><span>${esc(a)}</span><b dir="ltr">${esc(b)}</b></a></li>`).join("");$("#noLinks").hidden=!!LK.length;
+ const nm=rtl()?["حسين","عيال"]:["HUSSAIN","AYAL"];$("#fn").innerHTML=nm.map(w=>`<span style="display:inline-flex">${rtl()?`<span style="--r:-4deg">${w}</span>`:[...w].map((c,i)=>`<span style="--r:${(i%2?6:-6)}deg">${c}</span>`).join("")}</span>`).join(" ");
+ renderBk();observe();buildParticles();
+}
+function renderStage(){
+ const [n,,lines,note]=STEPS[step][L],old=lines.filter(l=>l[0]==="old"),rest=lines.filter(l=>l[0]!=="old"),main=rest.length?rest[rest.length-1][1]:lines[lines.length-1][1];
+ $("#stage").innerHTML=`${old.map(l=>`<p class="old">${esc(l[1])}</p>`).join("")}${rest.slice(0,-1).map(l=>`<p class="old" style="text-decoration:none">${esc(l[1])}</p>`).join("")}<p class="now" id="now">${esc(main)}</p><p class="nt">${esc(note)}</p>`;
+ $("#rng").value=step;$("#rng").style.setProperty("--p",(step/5*100)+"%");
+ document.querySelectorAll("#ticks button").forEach((b,i)=>b.classList.toggle("on",i===step));
+ if(!reduce&&!rtl())scramble($("#now"),main);
+}
+function scramble(el,fin){const ch="ABCDEFGHIJKLMNOPQRSTUVWXYZ#%&*",n=fin.length;let f=0;clearInterval(el._t);el._t=setInterval(()=>{el.textContent=[...fin].map((c,i)=>c===" "||i<f?c:ch[Math.random()*ch.length|0]).join("");f+=Math.max(1,n/18);if(f>=n){clearInterval(el._t);el.textContent=fin}},30)}
+const POS=[[2,3,-6],[22,10,4],[43,2,-3],[63,9,6],[81,3,-5],[12,55,5],[40,58,-4],[66,55,3],[84,57,-6]];
+function renderTable(){const t=T[L];$("#table").innerHTML=GALLERY.map((g,i)=>{const [x,y,r]=POS[i%POS.length];const img=g.img==="stage.jpg"?"stage-blue.jpg":g.img;return `<div class="pol" style="left:${x}%;top:${y}%;--r:${r}deg;z-index:${i+1}"><i class="tp"></i><div class="im">${img?`<img src="${esc(img)}" alt="${esc(g.cap[L])}" draggable="false">`:esc(t.ph)+"<br>"+esc(g.cap[L])}</div><p>${esc(g.tag[L])}</p><small>${esc(g.cap[L])}</small></div>`}).join("")}
+function openCase(i){
+ cur=i;const w=WORK[i],t=T[L],F=t.fields,v=(x,ph)=>x?`<dd>${esc(x)}</dd>`:`<dd class="todo">${esc(ph||t.todo)}</dd>`;
+ if(w.story){$("#cvw").innerHTML=`<div class="cvh">${cover(w,i)}</div>`+storyHTML(w);const d=$("#dlg");if(!d.open){try{d.showModal()}catch(e){d.setAttribute("open","")}}$("#cvw").scrollTop=0;storyFx();return}
+ $("#cvw").innerHTML=`<div class="cvh">${cover(w,i)}</div><div class="cvd"><div><p class="lead" id="dlgT">${esc(w.sub[L])}</p><div class="chips2"><span>${esc(w.ind[L])}</span><span>${esc(t.stat[w.status])}</span><span>${esc(w.role[L])}</span></div><p class="note">${esc(t.cover||"")}${t.cover?": ":""}${esc(w.shot[L])}</p></div><dl><dt>${F.client}</dt>${v(w.client,t.pending)}<dt>${F.brief}</dt>${v(w.brief)}<dt>${F.idea}</dt>${v(w.idea)}<dt>${F.role}</dt><dd>${esc(w.role[L])}</dd><dt>${F.content}</dt>${v(w.content)}<dt>${F.link}</dt>${w.link?`<dd><a href="${esc(w.link)}" target="_blank" rel="noopener">${esc(w.link)}</a></dd>`:`<dd class="todo">${esc(t.todo)}</dd>`}<dt>${F.results}</dt>${v(w.results,t.verified)}</dl><div class="g3">${t.gal.map((g,k)=>frameP(w.gallery[k],g)).join("")}</div></div>`;
+ const d=$("#dlg");if(!d.open){try{d.showModal()}catch(e){d.setAttribute("open","")}}$("#cvw").scrollTop=0;
+}
+Object.assign(T.en,{cover:"Suggested cover"});Object.assign(T.ar,{cover:"غلاف مقترح"});
+/* ===== "Write me a brief" — fill-in-the-blanks brief that folds into a paper plane ===== */
+Object.assign(T.en,{cta2:"Send a brief",ctP:"Have an idea? Fill in the blanks — your brief flies straight to me.",
+ bfTitle:"Write me a brief",bfHint:"Tap the blanks. Takes 30 seconds.",bfHi:"Hi Hussain, I’m",bfFrom:"from",bfNeed:". I need",bfFor:"for",bfGoal:". The goal: people should",bfWhen:". I’d like to start",bfReach:". Reach me on",bfEnd:".",
+ phName:"your name",phCo:"your brand",phAud:"who it’s for",phCon:"WhatsApp or email",
+ needs:["a marketing strategy","a campaign idea","a TVC / video script","content & copy","a brand story"],goals:["know us","trust us","buy from us","visit us","talk about us"],whens:["this month","next month","whenever — just exploring"],
+ pick:"choose…",fly:"Fold it & send ✈",filled:"filled",bfNeedMsg:"Add your name, what you need and a way to reach you.",
+ landed:"Your brief is in the air.",landedH:"Here’s what you wrote — send it and I’ll reply.",sendW:"Send on WhatsApp →",sendE:"Send by email →",copy:"Copy brief",again:"Write another",copied:"Brief copied.",nocopy:"Copy isn’t allowed here — select the text instead.",nochan:"Contact channels aren’t live yet — copy your brief for now.",opened:"Opening your message app…"});
+Object.assign(T.ar,{cta2:"أرسل موجزك",ctP:"لديك فكرة؟ املأ الفراغات — وموجزك يطير إليّ مباشرة.",
+ bfTitle:"اكتب لي موجزك",bfHint:"اضغط على الفراغات. يأخذ 30 ثانية.",bfHi:"أهلاً حسين، أنا",bfFrom:"من",bfNeed:". أحتاج",bfFor:"لـ",bfGoal:". الهدف أن الناس",bfWhen:". أريد أن نبدأ",bfReach:". تواصل معي على",bfEnd:".",
+ phName:"اسمك",phCo:"علامتك",phAud:"الجمهور أو المجال",phCon:"واتساب أو بريد",
+ needs:["استراتيجية تسويقية","فكرة حملة","سيناريو إعلان / فيديو","محتوى ونصوص","قصة علامة تجارية"],goals:["يعرفوننا","يثقون بنا","يشترون منا","يزوروننا","يتحدثون عنا"],whens:["هذا الشهر","الشهر القادم","لا عجلة — أستكشف فقط"],
+ pick:"اختر…",fly:"اطوِه وأرسله ✈",filled:"مكتمل",bfNeedMsg:"أضف اسمك وما تحتاجه وطريقة للتواصل معك.",
+ landed:"موجزك في الطريق إليّ.",landedH:"هذا ما كتبته — أرسله وسأرد عليك.",sendW:"أرسل عبر واتساب ←",sendE:"أرسل بالبريد ←",copy:"انسخ الموجز",again:"اكتب موجزاً آخر",copied:"تم نسخ الموجز.",nocopy:"النسخ غير متاح هنا — حدّد النص يدوياً.",nochan:"قنوات التواصل غير مفعّلة بعد — انسخ موجزك الآن.",opened:"جارٍ فتح تطبيق الرسائل…"});
+const bf={name:"",co:"",need:-1,aud:"",goal:-1,when:-1,con:"",sent:false};
+const FIELDS=["name","need","con","co","aud","goal","when"];
+function fit(el){const isS=el.tagName==="SELECT",s=isS?el.options[el.selectedIndex].text:(el.value||el.placeholder||"");el.style.width=Math.max(4,[...s].length*(/[\u0600-\u06FF]/.test(s)?.5:.64)+(isS?1.8:1.2))+"em"}
+function sel(k,opts){const t=T[L];return `<select class="bl${bf[k]>=0?" ok":""}" data-k="${k}" aria-label="${esc(k)}"><option value="-1">${esc(t.pick)}</option>${opts.map((o,i)=>`<option value="${i}"${bf[k]===i?" selected":""}>${esc(o)}</option>`).join("")}</select>`}
+function inp(k,ph,extra){return `<input class="bl${bf[k]?" ok":""}" data-k="${k}" value="${esc(bf[k])}" placeholder="${esc(ph)}" aria-label="${esc(ph)}" ${extra||""}>`}
+function done(){return FIELDS.filter(k=>typeof bf[k]==="number"?bf[k]>=0:!!bf[k]).length}
+function briefText(){const t=T[L];return `${t.bfHi} ${bf.name}${bf.co?` ${t.bfFrom} ${bf.co}`:""}${t.bfNeed} ${t.needs[bf.need]||"—"}${bf.aud?` ${t.bfFor}${rtl()?"":" "}${bf.aud}`:""}${bf.goal>=0?`${t.bfGoal} ${t.goals[bf.goal]}`:""}${bf.when>=0?`${t.bfWhen} ${t.whens[bf.when]}`:""}${t.bfReach} ${bf.con}${t.bfEnd}`}
+function renderBk(){
+ const t=T[L],B=$("#bk"),n=done();
+ if(bf.sent){const ch=CONFIG.whatsapp||CONFIG.email;B.innerHTML=`<div class="pane landed"><div class="plane-done" aria-hidden="true">✈</div><h3>${esc(t.landed)}</h3><p class="bhint">${esc(t.landedH)}</p><blockquote class="sum">${esc(briefText())}</blockquote><p id="msg" role="status"></p><div class="bk-nav"><button class="ghostb" id="again">${esc(t.again)}</button><span style="display:flex;gap:8px;flex-wrap:wrap"><button class="ghostb" id="cpy">${esc(t.copy)}</button>${ch?`<button class="send" id="sendT">${esc(CONFIG.whatsapp?t.sendW:t.sendE)}</button>`:""}</span></div>${ch?"":`<p class="sample">${esc(t.nochan)}</p>`}</div>`;return}
+ B.innerHTML=`<div class="pane"><div class="bf-top"><h3>${esc(t.bfTitle)}</h3><span class="meter" aria-label="${n}/7 ${esc(t.filled)}">${FIELDS.map((_,i)=>`<i class="${i<n?"on":""}"></i>`).join("")}</span></div><p class="bhint">${esc(t.bfHint)}</p>
+ <p class="mad">${esc(t.bfHi)} ${inp("name",t.phName,'autocomplete="name"')} ${esc(t.bfFrom)} ${inp("co",t.phCo,'autocomplete="organization"')}${esc(t.bfNeed)} ${sel("need",t.needs)} ${esc(t.bfFor)} ${inp("aud",t.phAud)}${esc(t.bfGoal)} ${sel("goal",t.goals)}${esc(t.bfWhen)} ${sel("when",t.whens)}${esc(t.bfReach)} ${inp("con",t.phCon,'dir="ltr" inputmode="email"')}${esc(t.bfEnd)}</p>
+ <p id="msg" role="status"></p><div class="bk-nav"><span></span><button class="send fly" id="flyB">${esc(t.fly)}</button></div></div>`;
+ B.querySelectorAll("input.bl,select.bl").forEach(fit);
+}
+function meter(){const n=done();$("#bk").querySelectorAll(".meter i").forEach((m,i)=>m.classList.toggle("on",i<n))}
+$("#bk").addEventListener("input",e=>{const f=e.target.closest(".bl");if(!f)return;const m=$("#msg");if(m)m.textContent="";const k=f.dataset.k;bf[k]=f.tagName==="SELECT"?+f.value:f.value.trim();f.classList.toggle("ok",f.tagName==="SELECT"?bf[k]>=0:!!bf[k]);fit(f);meter()});
+$("#bk").addEventListener("click",e=>{
+ const t=T[L],id=e.target.id;
+ if(id==="flyB"){if(!bf.name||bf.need<0||!bf.con){$("#msg").textContent=t.bfNeedMsg;$("#bk").classList.remove("shake");void $("#bk").offsetWidth;$("#bk").classList.add("shake");return}
+  const B=$("#bk");if(reduce){bf.sent=true;renderBk();return}
+  const pl=document.createElement("div");pl.className="plane";pl.textContent="✈";B.appendChild(pl);B.classList.add("folding");
+  setTimeout(()=>{B.classList.remove("folding");bf.sent=true;renderBk();B.classList.add("unfold");setTimeout(()=>B.classList.remove("unfold"),900)},1500);return}
+ if(id==="again"){Object.assign(bf,{need:-1,aud:"",goal:-1,when:-1,sent:false});renderBk();return}
+ if(id==="cpy"){navigator.clipboard.writeText(briefText()).then(()=>{$("#msg").textContent=t.copied}).catch(()=>{$("#msg").textContent=t.nocopy});return}
+ if(id==="sendT"){const body=briefText(),url=CONFIG.whatsapp?`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(body)}`:`mailto:${CONFIG.email}?subject=${encodeURIComponent("Brief — "+(T[L].needs[bf.need]||""))}&body=${encodeURIComponent(body)}`;const a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove();$("#msg").textContent=t.opened}
+});
+
+Object.assign(T.en,{sOver:"Overview",sChal:"The challenge",sIdea:"The idea",sStrat:"The strategy",sRole:"My role",sPos:"Positioning",sInfo:"Project info",sMsg:"Campaign message",sAsk:"The goal: make people ask",sVis:"Visuals to add",sShots:"From the shoot",sBoard:"Storyboard",sVid:"Videos",sWatch:"Watch on Instagram",sImp:"The impact",sRef:"Visual reference"});
+Object.assign(T.ar,{sOver:"نظرة عامة",sChal:"التحدي",sIdea:"الفكرة",sStrat:"الاستراتيجية",sRole:"دوري",sPos:"التموضع",sInfo:"معلومات المشروع",sMsg:"رسالة الحملة",sAsk:"الهدف: أن يسأل الناس",sVis:"صور تُضاف",sShots:"من التصوير",sBoard:"الستوري بورد",sVid:"فيديوهات",sWatch:"شاهد على إنستغرام",sImp:"الأثر",sRef:"مرجع بصري"});
+function storyHTML(w){const t=T[L],s=w.story[L];return `<article class="st">
+ <header class="st-h sr2"><p class="st-k">${esc(t.cats[w.cat])} · ${esc(w.ind[L])}</p><h2 id="dlgT">${esc(w.title[L])}</h2><div class="chips2"><span>${esc(w.sub[L])}</span><span>${esc(t.stat[w.status])}</span></div></header>
+ <section class="st-s sr2"><h4>${t.sOver}</h4><div>${s.overview.map(p=>`<p class="st-lead">${esc(p)}</p>`).join("")}</div></section>
+ ${s.msg?`<section class="st-msg sr2"><small>${t.sMsg}</small><b>“${esc(s.msg)}”</b><p>${t.sAsk}</p><ol>${s.questions.map((q,k)=>`<li style="--k:${k}">${esc(q)}</li>`).join("")}</ol></section>`:""}
+ ${s.challenge?`<section class="st-s sr2"><h4>${t.sChal}</h4><p>${esc(s.challenge)}</p></section>`:""}
+ ${s.conceptH?`<section class="st-s sr2"><h4>${t.sIdea}</h4><div><h3 class="st-big">${esc(s.conceptH)}</h3><p>${esc(s.concept)}</p></div></section>`:""}
+ ${s.strategy?`<section class="st-s sr2"><h4>${s.strategyH?esc(s.strategyH):t.sStrat}</h4><div class="st-steps n${s.strategy.length}">${s.strategy.map(([h,p],k)=>`<div style="--k:${k}"><span>0${k+1}</span><b>${esc(h)}</b><p>${esc(p)}</p></div>`).join("")}</div></section>`:""}
+ ${s.role?`<section class="st-s sr2"><h4>${t.sRole}</h4><ul class="st-role">${s.role.map((r,k)=>`<li style="--k:${k}">${esc(r)}</li>`).join("")}</ul></section>`:""}
+ ${s.impact?`<section class="st-s sr2"><h4>${t.sImp}</h4><div>${s.impact.map(p=>`<p class="st-lead">${esc(p)}</p>`).join("")}</div></section>`:""}
+ ${s.posQ?`<section class="st-pos sr2"><small>${t.sPos}</small><b>“${esc(s.posQ)}”</b><p>${esc(s.pos)}</p></section>`:""}
+ <section class="st-s sr2"><h4>${t.sInfo}</h4><dl class="st-dl">${s.info.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl></section>
+ ${w.videos?`<section class="st-s sr2"><h4>${t.sVid}</h4><div class="vids">${w.videos.map((v,k)=>`<a class="vid" style="--k:${k}" href="${esc(v.url)}" target="_blank" rel="noopener"><span class="vp${v.poster?"":" np"}" style="--vb:${esc(v.vb||"#0B0B0F")};--vf:${esc(v.vf||"#F2EFE8")}">${v.poster?`<img src="${esc(v.poster)}" alt="" loading="lazy" style="object-position:${esc(v.pos||"50% 50%")}">`:`<em>${esc(v.title[L])}</em>`}<b class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></b><i>${t.sWatch} ↗</i></span><span class="vrs">${[].concat(v.role[L]).map((r,j)=>`<span class="vr" style="--j:${j}">${esc(r)}</span>`).join("")}</span><strong>${esc(v.title[L])}</strong></a>`).join("")}</div></section>`:""}${w.board?`<section class="st-s sr2"><h4>${t.sBoard}</h4><div class="sb"><p class="sb-t">${esc(w.board.t[L])}</p><div class="sb-l">${w.board.lines.map((x,k)=>`<p style="--k:${k}"><b>${esc(x[L][0])}:</b> ${L==="ar"?"«":"“"}${esc(x[L][1])}${L==="ar"?"»":"”"}</p>`).join("")}</div><div class="sb-f">${w.board.frames.map((f,k)=>`<figure style="--k:${k}"><div><span>${String(k+1).padStart(2,"0")}</span><img src="${esc(f.src)}" alt="${esc(f.cap[L])}" loading="lazy"></div><figcaption><small>${t.sRef}</small>${esc(f.cap[L])}</figcaption></figure>`).join("")}</div></div></section>`:""}${w.shots?`<section class="st-s sr2"><h4>${t.sShots}</h4><div class="st-gal n${w.shots.length}">${w.shots.map((g,k)=>`<figure class="${g.k}" style="--k:${k}"><div><img src="${esc(g.src)}" alt="${esc(g.cap[L])}" loading="lazy"></div><figcaption>${esc(g.cap[L])}</figcaption></figure>`).join("")}</div></section>`:`<section class="st-s sr2"><h4>${t.sVis}</h4><div class="g3">${t.gal.map((g,k)=>frameP(w.gallery[k],g)).join("")}</div></section>`}
+</article>`}
+function storyFx(){const root=$("#cvw"),io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target)}}),{root,threshold:.15});root.querySelectorAll(".sr2").forEach(el=>reduce?el.classList.add("in"):io.observe(el))}
+
+/* ===== particle name ===== */
+const cv=$("#pc"),cx=cv.getContext("2d");let P=[],W=0,H=0,mx=-9999,my=-9999,pgap=5,heroOn=true;
+function buildParticles(){
+ const r=cv.getBoundingClientRect();W=Math.floor(r.width);H=Math.floor(r.height);if(!W||!H)return;const D=Math.min(2,devicePixelRatio||1);cv.width=W*D;cv.height=H*D;cx.setTransform(D,0,0,D,0,0);
+ const o=document.createElement("canvas");o.width=W;o.height=H;const g=o.getContext("2d");
+ const lines=rtl()?["حسين","عيال"]:["HUSSAIN","AYAL"],fam=rtl()?"Alexandria, 'IBM Plex Sans Arabic', sans-serif":"Unbounded, 'Arial Black', sans-serif";
+ let fs=H/(lines.length*1.05);g.font=`900 ${fs}px ${fam}`;const mw=Math.max(...lines.map(l=>g.measureText(l).width));fs*=Math.min(1,(W*.94)/mw);g.font=`900 ${fs}px ${fam}`;
+ g.textAlign="center";g.textBaseline="middle";g.fillStyle="#000";if(rtl())g.direction="rtl";
+ lines.forEach((l,i)=>g.fillText(l,W/2,H/2+(i-(lines.length-1)/2)*fs*.98));
+ const d=g.getImageData(0,0,W,H).data;pgap=W<600?4:Math.max(4,Math.round(W/300));const old=P;P=[];
+ for(let y=0;y<H;y+=pgap)for(let x=0;x<W;x+=pgap)if(d[(y*W+x)*4+3]>140){const q=old[P.length];P.push({tx:x,ty:y,x:q?q.x:Math.random()*W,y:q?q.y:(Math.random()<.5?-50:H+50)+Math.random()*80,vx:0,vy:0,s:Math.random()*2-1,a:Math.random()<.07})}
+ if(reduce)P.forEach(p=>{p.x=p.tx;p.y=p.ty});
+}
+cv.addEventListener("pointermove",e=>{const r=cv.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top});
+cv.addEventListener("pointerleave",()=>{mx=my=-9999});
+new IntersectionObserver(es=>heroOn=es[0].isIntersecting).observe(cv);
+let t0=performance.now()+2000;
+(function tick(now){
+ if(heroOn&&W){const fg=getComputedStyle(document.body).color,sc=Math.min(1.2,scrollY/(H||1)),R=W<600?60:110,sz=pgap-1.2;cx.clearRect(0,0,W,H);
+  const go=now>t0;
+  for(const p of P){const tx=p.tx+p.s*sc*W*.35,ty=p.ty+p.s*sc*H*.6-sc*60;
+   if(go&&!reduce){p.vx+=(tx-p.x)*.055;p.vy+=(ty-p.y)*.055;const dx=p.x-mx,dy=p.y-my,dd=dx*dx+dy*dy;if(dd<R*R){const f=(1-Math.sqrt(dd)/R)*9;const a=Math.atan2(dy,dx);p.vx+=Math.cos(a)*f;p.vy+=Math.sin(a)*f}p.vx*=.8;p.vy*=.8;p.x+=p.vx;p.y+=p.vy}}
+  cx.fillStyle=fg;for(const p of P)if(!p.a)cx.fillRect(p.x,p.y,sz,sz);
+  cx.fillStyle="#FF5B2E";for(const p of P)if(p.a)cx.fillRect(p.x,p.y,sz,sz);}
+ requestAnimationFrame(tick)})(performance.now());
+let rz;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(buildParticles,200)});
+/* loader counter */
+{const el=$("#ldn"),s=performance.now();const it=setInterval(()=>{const p=Math.min(1,(performance.now()-s)/1800);el.textContent=String(Math.round(p*100)).padStart(3,"0");if(p>=1)clearInterval(it)},30);setTimeout(()=>$("#ld").style.pointerEvents="none",1900)}
+/* slot words */
+let si=0;if(!reduce)setInterval(()=>{if(document.hidden)return;si++;document.querySelectorAll(".sw").forEach(w=>{const k=[...w.children],n=k.length,c=(si-1)%n,nx=si%n;k.forEach((s,i)=>{s.className=i===nx?"":i===c?"out":"wait"})})},2300);
+/* events */
+$("#langBtn").addEventListener("click",()=>switchLang());
+const menu=$("#menu");$("#menuBtn").addEventListener("click",()=>{const o=menu.classList.toggle("open");$("#nav").classList.toggle("open",o);$("#menuBtn").setAttribute("aria-expanded",o)});
+menu.addEventListener("click",e=>{if(e.target.closest("a")){menu.classList.remove("open");$("#nav").classList.remove("open");$("#menuBtn").setAttribute("aria-expanded","false")}});
+$("#filt").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(b){filter=b.dataset.f;render()}});
+$("#wl").addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(b)openFx(+b.dataset.c,b)});
+$("#close").addEventListener("click",()=>$("#dlg").close());
+const nav=d=>openCase((cur+d+WORK.length)%WORK.length);$("#prev").addEventListener("click",()=>nav(-1));$("#next").addEventListener("click",()=>nav(1));
+$("#dlg").addEventListener("keydown",e=>{if(e.key==="ArrowRight")nav(rtl()?-1:1);if(e.key==="ArrowLeft")nav(rtl()?1:-1)});
+let auto=true;const setStep=k=>{step=k;renderStage()};
+$("#rng").addEventListener("input",e=>{auto=false;setStep(+e.target.value)});
+$("#ticks").addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(b){auto=false;setStep(+b.dataset.k)}});
+let pvis=false;new IntersectionObserver(es=>pvis=es[0].isIntersecting,{threshold:.3}).observe($("#process"));
+if(!reduce)setInterval(()=>{if(auto&&pvis&&!document.hidden)setStep((step+1)%6)},3800);
+/* polaroid drag */
+let dg=null;$("#table").addEventListener("pointerdown",e=>{const p=e.target.closest(".pol");if(!p||innerWidth<=700)return;e.preventDefault();const tb=$("#table").getBoundingClientRect(),r=p.getBoundingClientRect();dg={p,ox:e.clientX-r.left,oy:e.clientY-r.top,tb};p.classList.add("drag");p.style.zIndex=50+Date.now()%1000;p.setPointerCapture(e.pointerId)});
+$("#table").addEventListener("pointermove",e=>{if(!dg)return;const {p,ox,oy,tb}=dg;const x=Math.max(-20,Math.min(tb.width-p.offsetWidth+20,e.clientX-tb.left-ox)),y=Math.max(-20,Math.min(tb.height-p.offsetHeight+20,e.clientY-tb.top-oy));p.style.left=x/tb.width*100+"%";p.style.top=y/tb.height*100+"%";p.style.setProperty("--r",Math.max(-12,Math.min(12,e.movementX))+"deg")});
+const drop=()=>{if(dg){dg.p.classList.remove("drag");dg=null}};$("#table").addEventListener("pointerup",drop);$("#table").addEventListener("pointercancel",drop);
+/* section colours */
+const SCH={co:["#2234FF","#F2EFE8","#FF5B2E"],bo:["#F2EFE8","#0B0B0F","#2234FF"],ink:["#0B0B0F","#F2EFE8","#FF5B2E"],or:["#FF5B2E","#0B0B0F","#F2EFE8"],li:["#C9C3FF","#0B0B0F","#2234FF"]};
+const bgIO=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){const [b,f,a]=SCH[en.target.dataset.bg];const r=document.documentElement.style;r.setProperty("--bg",b);r.setProperty("--fg",f);r.setProperty("--ac",a)}}),{rootMargin:"-50% 0px -50% 0px"});
+document.querySelectorAll("[data-bg]").forEach(s=>bgIO.observe(s));
+/* reveal */
+const revIO=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add("in");revIO.unobserve(en.target)}}),{rootMargin:"0px 0px -10% 0px"});
+function observe(){document.querySelectorAll(".rv:not(.in),.inds:not(.in)").forEach(el=>revIO.observe(el))}
+/* cursor, magnetic, cover follower */
+const fc=$("#fc");let fx=0,fy=0,ftx=0,fty=0;
+if(fine&&!reduce){
+ const c=document.createElement("div");c.id="cur";document.body.appendChild(c);let x=-99,y=-99,qx=x,qy=y;
+ addEventListener("pointermove",e=>{x=e.clientX;y=e.clientY;ftx=x;fty=y;const w=e.target.closest("#wl [data-c]"),h=e.target.closest("a,button,.pol,#rng,canvas,label,input");c.classList.toggle("big",!!(w||e.target.closest(".pol")));c.textContent=w?T[L].view:e.target.closest(".pol")?"✋":"";
+  document.querySelectorAll(".mag").forEach(m=>{const r=m.getBoundingClientRect(),dx=x-(r.left+r.width/2),dy=y-(r.top+r.height/2);m.style.transform=Math.hypot(dx,dy)<90?`translate(${dx*.3}px,${dy*.35}px)`:""})},{passive:true});
+ (function lp(){qx+=(x-qx)*.22;qy+=(y-qy)*.22;c.style.transform=`translate(${qx}px,${qy}px)`;fx+=(ftx-fx)*.12;fy+=(fty-fy)*.12;fc.style.transform=`translate(${fx-150}px,${fy-200}px) rotate(${Math.max(-12,Math.min(12,(ftx-fx)*.06))}deg)`;requestAnimationFrame(lp)})();
+ $("#wl").addEventListener("pointerleave",()=>fc.classList.remove("on"));
+}
+/* scroll engine: marquee velocity, progress, card depth */
+let m1=0,m2=0,last=scrollY,vel=0;
+(function fr(){
+ const y=scrollY;vel+=((y-last)-vel)*.12;last=y;$("#nav").classList.toggle("solid",y>60);
+ const H2=document.documentElement.scrollHeight-innerHeight;$("#prog").style.transform=`scaleX(${H2>0?y/H2:0})`;
+ if(!reduce){const d=rtl()?-1:1,sp=1+Math.min(Math.abs(vel),60)*.35,q1=$("#mq1"),q2=$("#mq2"),h1=q1.scrollWidth/4,h2=q2.scrollWidth/2;m1-=sp*d;m2+=sp*d;if(Math.abs(m1)>h1)m1=0;if(Math.abs(m2)>h2)m2=0;const sk=Math.max(-12,Math.min(12,-vel*.4));q1.style.transform=`translateX(${m1}px) skewX(${sk}deg)`;q2.style.transform=`translateX(${m2-h2*d}px) skewX(${sk}deg)`;
+  if(innerWidth>860){const cs=document.querySelectorAll(".card");cs.forEach((c,i)=>{const nx=cs[i+1];if(!nx){c.style.transform="";return}const r=nx.getBoundingClientRect(),p=Math.max(0,Math.min(1,1-(r.top-90)/(innerHeight*.8)));c.style.transform=`scale(${1-p*.06}) rotate(${p*(i%2?1.5:-1.5)}deg)`;c.style.filter=`brightness(${1-p*.25})`})}}
+ requestAnimationFrame(fr)})();
+
+cardIO=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)en.target.classList.add("act")}),{threshold:.35});
+document.querySelectorAll(".card").forEach(c=>cardIO.observe(c));
+if(fine&&!reduce){$("#cards").addEventListener("pointermove",e=>{const c=e.target.closest(".card");if(!c)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;const ci=c.querySelector(".ci"),vz=c.querySelector(".vz");ci.style.setProperty("--ry",x*8+"deg");ci.style.setProperty("--rx",-y*6+"deg");vz.style.setProperty("--px",-x*40+"px");vz.style.setProperty("--py",-y*40+"px")});
+ $("#cards").addEventListener("pointerleave",()=>document.querySelectorAll(".card .ci,.card .vz").forEach(el=>{["--rx","--ry","--px","--py"].forEach(v=>el.style.removeProperty(v))}))}
+if(reduce)document.querySelectorAll(".card").forEach(c=>c.classList.add("act"));
+
+// Client logos (single-colour cut-outs). Add a name for alt text if you like: {src, r, name}
+const CLIENTS=[{"src": "logos/c01.png", "r": 1.919}, {"src": "logos/c02.png", "r": 2.626}, {"src": "logos/c03.png", "r": 0.88}, {"src": "logos/c04.png", "r": 0.64}, {"src": "logos/c05.png", "r": 1.03}, {"src": "logos/c06.png", "r": 0.533}, {"src": "logos/c07.png", "r": 1.5}, {"src": "logos/c08.png", "r": 0.993}, {"src": "logos/c09.png", "r": 2.063}, {"src": "logos/c10.png", "r": 0.753}, {"src": "logos/c11.png", "r": 0.82}, {"src": "logos/c12.png", "r": 3.077}, {"src": "logos/c13.png", "r": 1.21}, {"src": "logos/c14.png", "r": 1.447}, {"src": "logos/c15.png", "r": 1.24}, {"src": "logos/c16.png", "r": 1.13}, {"src": "logos/c17.png", "r": 0.733}, {"src": "logos/c18.png", "r": 2.667}, {"src": "logos/c19.png", "r": 1.187}, {"src": "logos/c20.png", "r": 1.063}, {"src": "logos/c21.png", "r": 0.753}, {"src": "logos/c22.png", "r": 1.24}, {"src": "logos/c23.png", "r": 1.463}, {"src": "logos/c24.png", "r": 2.251}, {"src": "logos/c25.png", "r": 1.093}, {"src": "logos/c26.png", "r": 1.0}, {"src": "logos/c27.png", "r": 0.727}, {"src": "logos/c28.png", "r": 0.903}];
+CLIENTS.splice(5,0,{t:{en:"Midan Media Foundation",ar:"مؤسسة ميدان الإعلامية"}});
+CLIENTS.splice(13,0,{t:{en:"Annual Dates Festival",ar:"مهرجان التمور السنوي"}});
+CLIENTS.splice(22,0,{t:{en:"“Flow” animated series",ar:"مسلسل «Flow» الكرتوني"}});
+
+
+Object.assign(T.en,{cliT:"Clients",cliH:"Brands I’ve worked with.",cliS:"brands & clients",tCli:"Clients"});
+Object.assign(T.ar,{cliT:"العملاء",cliH:"علامات عملت معها.",cliS:"علامة وعميل",tCli:"العملاء"});
+function renderClients(){const one=c=>c.t?`<b class="lt">${esc(c.t[L])}</b>`:`<i class="lg" role="img" aria-label="${esc(c.name||"Client logo")}" style="--m:url('${c.src}');--r:${c.r}"></i>`,h=Math.ceil(CLIENTS.length/2),a=CLIENTS.slice(0,h),b=CLIENTS.slice(h);
+ $("#lr1").innerHTML=[...a,...a,...a,...a].map(one).join("");$("#lr2").innerHTML=[...b,...b,...b,...b].map(one).join("");$("#lgrid").innerHTML=CLIENTS.map(one).join("")}
+{const _r=render;render=function(){_r();renderClients()}}
+let cliDone=false;new IntersectionObserver(es=>{if(es[0].isIntersecting&&!cliDone){cliDone=true;const n=CLIENTS.length,el=$("#cliN"),s=performance.now();(function up(){const p=Math.min(1,(performance.now()-s)/1400);el.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(up)})()}},{threshold:.4}).observe($("#clients"));
+{let o1=0,o2=0,hov=false;$("#lrows").addEventListener("pointerenter",()=>hov=true);$("#lrows").addEventListener("pointerleave",()=>hov=false);
+ (function lm(){if(!reduce){const d=rtl()?-1:1,sp=(hov?.25:1)*(.7+Math.min(Math.abs(vel),60)*.3),r1=$("#lr1"),r2=$("#lr2"),q1=r1.scrollWidth/4,q2=r2.scrollWidth/4;o1-=sp*d;o2+=sp*d;if(Math.abs(o1)>q1)o1=0;if(Math.abs(o2)>q2)o2=0;r1.style.transform=`translateX(${o1}px)`;r2.style.transform=`translateX(${o2-q2*d}px)`}requestAnimationFrame(lm)})()}
+
+/* ===================== PLAYGROUND: extra motion & odd ideas ===================== */
+const FXW={en:["idea!","story","brief","why?","spark","voice","insight","wow","strategy","plot twist","yes!","hmm…"],ar:["فكرة!","قصة","موجز","ليش؟","شرارة","صوت","رؤية","واو","استراتيجية","مفاجأة","تمام!","همم…"]};
+const FXC=["#2234FF","#FF5B2E","#C9C3FF","#0B0B0F","#F2EFE8"];
+const quiet=e=>!e.target.closest("a,button,input,select,textarea,label,canvas,.pol,dialog,#rng,.bk,summary");
+/* 1 · word confetti — click or tap any empty spot */
+function burst(x,y,n){if(reduce)return;for(let i=0;i<n;i++){const s=document.createElement("span"),w=FXW[L][Math.random()*FXW[L].length|0],c=FXC[i%5];s.className="cf";s.textContent=w;s.style.cssText=`left:${x}px;top:${y}px;background:${c};color:${c==="#0B0B0F"||c==="#2234FF"?"#F2EFE8":"#0B0B0F"}`;document.body.appendChild(s);
+ const a=Math.random()*Math.PI*2,v=120+Math.random()*220,dx=Math.cos(a)*v,dy=Math.sin(a)*v-140,r=(Math.random()-.5)*120;
+ s.animate([{transform:"translate(-50%,-50%) scale(.2)",opacity:1},{transform:`translate(calc(-50% + ${dx*.7}px),calc(-50% + ${dy*.7}px)) rotate(${r*.6}deg) scale(1.1)`,opacity:1,offset:.45},{transform:`translate(calc(-50% + ${dx}px),calc(-50% + ${dy+260}px)) rotate(${r}deg) scale(.9)`,opacity:0}],{duration:1500+Math.random()*500,easing:"cubic-bezier(.2,.7,.4,1)"}).onfinish=()=>s.remove()}}
+document.addEventListener("click",e=>{if(quiet(e))burst(e.clientX,e.clientY,7)});
+/* 2 · secret word — type "idea" (or فكرة) anywhere */
+let kb="";addEventListener("keydown",e=>{if(e.target.closest("input,textarea,select"))return;kb=(kb+e.key).slice(-8).toLowerCase();if(kb.endsWith("idea")||kb.endsWith("فكرة")){for(let k=0;k<5;k++)setTimeout(()=>burst(innerWidth*(.15+Math.random()*.7),innerHeight*(.3+Math.random()*.4),10),k*140);document.body.classList.add("quake");setTimeout(()=>document.body.classList.remove("quake"),700)}});
+/* 3 · tap the name to blow it up */
+cv.addEventListener("pointerdown",e=>{if(reduce)return;const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;for(const p of P){const dx=p.x-x,dy=p.y-y,d=Math.hypot(dx,dy)+1,f=Math.min(60,9000/d);p.vx+=dx/d*f;p.vy+=dy/d*f}});
+/* 4 · kinetic headings: letters arrive, then dodge the cursor */
+const kinIO=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){const h=en.target;h.classList.add("go");setTimeout(()=>h.classList.add("ready"),1600);kinIO.unobserve(h)}}),{rootMargin:"0px 0px -15% 0px"});
+function kin(){document.querySelectorAll("h2.big").forEach(h=>{const tx=h.textContent;h.classList.add("kin");h.classList.remove("go","ready");h.setAttribute("aria-label",tx);let i=0;
+ h.innerHTML=tx.split(" ").map(w=>rtl()?`<span class="lt" aria-hidden="true" style="--i:${i++}">${esc(w)}</span>`:`<span class="wd" aria-hidden="true">${[...w].map(c=>`<span class="lt" style="--i:${i++}">${esc(c)}</span>`).join("")}</span>`).join(" ");kinIO.observe(h)})}
+let kx=-999,ky=-999,kq=false;
+addEventListener("pointermove",e=>{kx=e.clientX;ky=e.clientY;if(kq||reduce||!fine)return;kq=true;requestAnimationFrame(()=>{kq=false;document.querySelectorAll(".kin.ready").forEach(h=>{const hr=h.getBoundingClientRect();if(ky<hr.top-160||ky>hr.bottom+160){if(h._moved){h.querySelectorAll(".lt").forEach(l=>l.style.transform="");h._moved=false}return}h._moved=true;h.querySelectorAll(".lt").forEach(l=>{const r=l.getBoundingClientRect(),dx=r.left+r.width/2-kx,dy=r.top+r.height/2-ky,d=Math.hypot(dx,dy);if(d<150){const f=(1-d/150);l.style.transform=`translate(${dx/d*f*34}px,${dy/d*f*34}px) rotate(${dx>0?f*18:-f*18}deg)`;l.style.color=f>.55?"var(--ac)":""}else if(l.style.transform){l.style.transform="";l.style.color=""}})})})},{passive:true});
+/* 5 · voice waveform (where it all started) */
+const wv=$("#wv");wv.innerHTML=Array.from({length:72},()=>"<i></i>").join("");const bars=[...wv.children];let wvOn=false,amp=.2;
+new IntersectionObserver(es=>wvOn=es[0].isIntersecting).observe(wv);
+$("#about").addEventListener("pointermove",()=>amp=1);
+(function wave(t){if(wvOn&&!reduce){amp+=(Math.min(1.2,.18+Math.abs(vel)/25)-amp)*.05;bars.forEach((b,i)=>{const h=Math.abs(Math.sin(t/260+i*.42)*Math.cos(t/510+i*.17))*amp+.06+Math.random()*.05*amp;b.style.transform=`scaleY(${Math.min(1,h)})`})}requestAnimationFrame(wave)})(0);
+/* 6 · eyes that follow you (footer) */
+const pupils=[...document.querySelectorAll(".eye b")];
+addEventListener("pointermove",e=>{pupils.forEach(p=>{const r=p.parentElement.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),a=Math.atan2(dy,dx),d=Math.min(r.width*.22,Math.hypot(dx,dy)/12);p.style.transform=`translate(${Math.cos(a)*d}px,${Math.sin(a)*d}px)`})},{passive:true});
+/* 7 · ink trail behind the cursor */
+if(fine&&!reduce){const tc=document.createElement("canvas");tc.id="trail";document.body.appendChild(tc);const g=tc.getContext("2d");let pts=[];const sz=()=>{tc.width=innerWidth*devicePixelRatio;tc.height=innerHeight*devicePixelRatio;g.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0)};sz();addEventListener("resize",sz);
+ addEventListener("pointermove",e=>pts.push({x:e.clientX,y:e.clientY,t:performance.now()}),{passive:true});
+ (function tr(){const now=performance.now();pts=pts.filter(p=>now-p.t<380);g.clearRect(0,0,innerWidth,innerHeight);if(pts.length>2){g.lineCap="round";g.lineJoin="round";const col=getComputedStyle(document.documentElement).getPropertyValue("--ac").trim()||"#FF5B2E";for(let i=1;i<pts.length;i++){const k=i/pts.length;g.strokeStyle=col;g.globalAlpha=k*.9;g.lineWidth=k*10;g.beginPath();g.moveTo(pts[i-1].x,pts[i-1].y);g.lineTo(pts[i].x,pts[i].y);g.stroke()}g.globalAlpha=1}requestAnimationFrame(tr)})()}
+/* 8 · scramble labels on hover (English) */
+document.addEventListener("pointerover",e=>{const el=e.target.closest("#menu a,.tag,.filt button");if(!el||rtl()||reduce||el._s)return;const fin=el.textContent;el._s=1;scramble(el,fin);setTimeout(()=>el._s=0,700)});
+/* 9 · throw the polaroids */
+let pv2={x:0,y:0};$("#table").addEventListener("pointermove",e=>{if(dg){pv2={x:e.movementX,y:e.movementY}}},true);
+$("#table").addEventListener("pointerup",e=>{const p=e.target.closest(".pol");if(!p||reduce||innerWidth<=700)return;let vx=pv2.x*1.6,vy=pv2.y*1.6;const tb=$("#table").getBoundingClientRect();
+ (function fly(){if(Math.abs(vx)+Math.abs(vy)<.4)return;let x=parseFloat(p.style.left)/100*tb.width+vx,y=parseFloat(p.style.top)/100*tb.height+vy;const mxX=tb.width-p.offsetWidth,mxY=tb.height-p.offsetHeight;if(x<0||x>mxX){vx*=-.6;x=Math.max(0,Math.min(mxX,x))}if(y<0||y>mxY){vy*=-.6;y=Math.max(0,Math.min(mxY,y))}p.style.left=x/tb.width*100+"%";p.style.top=y/tb.height*100+"%";p.style.setProperty("--r",(parseFloat(p.style.getPropertyValue("--r"))||0)+vx*.4+"deg");vx*=.93;vy*=.93;requestAnimationFrame(fly)})()},true);
+/* 10 · a nudge if the visitor goes quiet */
+let idleT,shown=false;const idle=()=>{clearTimeout(idleT);if(shown)return;idleT=setTimeout(()=>{if(shown||reduce)return;shown=true;const n=$("#nudge");n.textContent=T[L].nudge;n.classList.add("on");setTimeout(()=>n.classList.remove("on"),5200)},11000)};["pointermove","scroll","keydown","touchstart"].forEach(ev=>addEventListener(ev,idle,{passive:true}));idle();
+Object.assign(T.en,{nudge:"💡 psst… click anywhere. Or type “idea”.",wvL:"where it started: a voice",eyesL:"still here? we see you."});
+Object.assign(T.ar,{nudge:"💡 اضغط في أي مكان… أو اكتب «فكرة».",wvL:"من هنا بدأت: صوت",eyesL:"لساتك هنا؟ نشوفك."});
+{const _r=render;render=function(){_r();kin()}}
+
+/* ===================== TRANSITIONS ===================== */
+Object.assign(T.en,{tTop:"Hello",tAbout:"Who I am",tDis:"Expertise",tWork:"Selected work",tProc:"The method",tReel:"B-roll",tJour:"The journey",tBook:"Send a brief"});
+Object.assign(T.ar,{tTop:"أهلاً",tAbout:"من أنا",tDis:"الخبرات",tWork:"أعمال مختارة",tProc:"المنهج",tReel:"لقطات",tJour:"المسيرة",tBook:"أرسل موجزك"});
+const SEC={top:["tTop","co"],about:["tAbout","bo"],disciplines:["tDis","ink"],work:["tWork","bo"],clients:["tCli","ink"],process:["tProc","or"],reels:["tReel","li"],journey:["tJour","ink"],book:["tBook","co"]};
+const ORDER=Object.keys(SEC);
+let busy=false,instant=false;
+/* 1 · navigation transitions — a different one each time */
+const TYPES=["stripes","iris","shutter","tiles","tunnel","blinds"];let lastType="",cpx=innerWidth/2,cpy=innerHeight/2;
+document.addEventListener("pointerdown",e=>{cpx=e.clientX;cpy=e.clientY},true);
+const ease="cubic-bezier(.8,0,.2,1)",A=(el,k,o)=>el.animate(k,Object.assign({easing:ease,fill:"forwards"},o));
+function wipe(label,num,mid,col,fg,force){
+ if(reduce||busy){mid();return}busy=true;instant=true;
+ let type=force;if(!type){const pool=TYPES.filter(t=>t!==lastType);type=pool[Math.random()*pool.length|0]}lastType=type;
+ col=col||"#2234FF";fg=fg||"#F2EFE8";const W=innerWidth,H=innerHeight,R=Math.hypot(W,H),w=document.createElement("div");w.className="tw t-"+type;
+ const ar=/[؀-ۿ]/.test(label),parts=ar?label.split(" ").map(x=>x+" "):[...label];
+ const lab=`<div class="twl" style="color:${fg}"><small>${esc(num)}</small><b>${parts.map((c,i)=>`<span style="animation-delay:${120+i*30}ms">${c===" "?"&nbsp;":esc(c).replace(/ $/,"&nbsp;")}</span>`).join("")}</b></div>`;
+ let IN=650,OUT=650,inn=()=>{},out=()=>{};
+ if(type==="stripes"){w.innerHTML=Array(5).fill(`<i class="p" style="background:${col}"></i>`).join("")+lab;const bs=[...w.querySelectorAll(".p")];
+  inn=()=>bs.forEach((b,i)=>A(b,[{transform:"translateY(101%)"},{transform:"none"}],{duration:520,delay:i*55}));out=()=>bs.slice().reverse().forEach((b,i)=>A(b,[{transform:"none"},{transform:"translateY(-101%)"}],{duration:520,delay:i*55}));IN=740;OUT=760}
+ if(type==="iris"){w.innerHTML=`<i class="p full" style="background:${col}"></i>`+lab;const p=w.querySelector(".p");
+  inn=()=>A(p,[{clipPath:`circle(0px at ${cpx}px ${cpy}px)`},{clipPath:`circle(${R}px at ${cpx}px ${cpy}px)`}],{duration:700});out=()=>A(p,[{clipPath:`circle(${R}px at ${W/2}px ${H/2}px)`},{clipPath:`circle(0px at ${W/2}px ${H/2}px)`}],{duration:700});IN=700;OUT=720}
+ if(type==="shutter"){w.innerHTML=`<i class="p half t" style="background:${col}"></i><i class="p half b" style="background:${col}"></i>`+lab;const [t,b]=w.querySelectorAll(".p");
+  inn=()=>{A(t,[{transform:"translateY(-101%)"},{transform:"none"}],{duration:600});A(b,[{transform:"translateY(101%)"},{transform:"none"}],{duration:600})};
+  out=()=>{A(t,[{transform:"none"},{transform:"translateX(-101%) skewX(-12deg)"}],{duration:650});A(b,[{transform:"none"},{transform:"translateX(101%) skewX(-12deg)"}],{duration:650})};IN=620;OUT=680}
+ if(type==="tiles"){const C=W<700?4:8,Rw=W<700?7:5;w.style.gridTemplateColumns=`repeat(${C},1fr)`;w.innerHTML=Array(C*Rw).fill(`<i class="p tl" style="background:${col};box-shadow:0 0 0 1px ${col}"></i>`).join("")+lab;const ts=[...w.querySelectorAll(".tl")];
+  const del=ts.map((t,i)=>{const x=(i%C+.5)*W/C,y=((i/C|0)+.5)*H/Rw;return Math.hypot(x-cpx,y-cpy)/R*420});
+  inn=()=>ts.forEach((t,i)=>A(t,[{transform:"scale(0) rotate(-90deg)",borderRadius:"50%"},{transform:"scale(1.04)",borderRadius:"0%"}],{duration:420,delay:del[i]}));
+  out=()=>ts.forEach((t,i)=>A(t,[{transform:"scale(1.04)"},{transform:"scale(0) rotate(90deg)",borderRadius:"50%"}],{duration:420,delay:420-del[i]}));IN=860;OUT=880}
+ if(type==="tunnel"){w.innerHTML=`<i class="p full" style="background:${col}"></i>`+lab;const p=w.querySelector(".p");
+  inn=()=>A(p,[{clipPath:"inset(48% 48% 48% 48% round 40px)"},{clipPath:"inset(0% 0% 0% 0% round 0px)"}],{duration:700});
+  out=()=>{A(p,[{clipPath:"inset(0% 0% 0% 0%)"},{clipPath:"inset(0% 0% 100% 0%)"}],{duration:650});A(w.querySelector(".twl b"),[{transform:"scale(1)",opacity:1},{transform:"scale(5)",opacity:0}],{duration:600,easing:"cubic-bezier(.6,0,.4,1)"})};IN=700;OUT=680}
+ if(type==="blinds"){const n=8;w.style.flexDirection="column";w.innerHTML=Array(n).fill(0).map((_,i)=>`<i class="p bl" style="background:${col};box-shadow:0 2px 0 ${col}"></i>`).join("")+lab;const bs=[...w.querySelectorAll(".bl")];
+  inn=()=>bs.forEach((b,i)=>A(b,[{transform:`translateX(${i%2?101:-101}%)`},{transform:"none"}],{duration:560,delay:i*40}));out=()=>bs.forEach((b,i)=>A(b,[{transform:"none"},{transform:`translateX(${i%2?-101:101}%)`}],{duration:560,delay:i*40}));IN=880;OUT=880}
+ if(type==="lift"){w.innerHTML=`<i class="p full" style="background:${col}"></i><span class="pln">✈</span>`+lab;const p=w.querySelector(".p"),pl=w.querySelector(".pln");
+  inn=()=>{A(p,[{transform:"translateY(101%)"},{transform:"none"}],{duration:650});A(pl,[{transform:`translate(${-W*.1}px,${H}px) rotate(-30deg)`},{transform:`translate(${W*.5}px,${H*.3}px) rotate(-30deg)`}],{duration:900,easing:"cubic-bezier(.3,.6,.4,1)"})};
+  out=()=>{A(p,[{transform:"none"},{transform:"translateY(-101%)"}],{duration:650});A(pl,[{transform:`translate(${W*.5}px,${H*.3}px) rotate(-30deg)`},{transform:`translate(${W*1.1}px,${-H*.4}px) rotate(-30deg)`}],{duration:700,easing:"cubic-bezier(.6,0,.8,.4)"})};IN=660;OUT=700}
+ document.body.appendChild(w);inn();
+ setTimeout(()=>{w.classList.add("lab");mid()},IN);
+ setTimeout(()=>{w.classList.add("out");out()},IN+800);
+ setTimeout(()=>{w.remove();busy=false;instant=false},IN+800+OUT+60);
+}
+document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(!a||a.closest("dialog"))return;const id=a.getAttribute("href").slice(1),el=document.getElementById(id);if(!el||!SEC[id])return;e.preventDefault();
+ const [k,s]=SEC[id];wipe(T[L][k],String(ORDER.indexOf(id)+1).padStart(2,"0")+" / "+String(ORDER.length).padStart(2,"0"),()=>{document.documentElement.style.scrollBehavior="auto";scrollTo(0,el.getBoundingClientRect().top+scrollY-(id==="top"?0:10));applyBg(s,true)},SCH[s][0],SCH[s][1],id==="top"?"lift":"")},true);
+/* 2 · colour bloom between scenes */
+let curBg="co",lpx=innerWidth/2,lpy=innerHeight/2,lpt=0,bl=null,lastY=scrollY;
+addEventListener("pointermove",e=>{lpx=e.clientX;lpy=e.clientY;lpt=performance.now()},{passive:true});
+function setVars(s){const [b,f,a]=SCH[s],r=document.documentElement.style;r.setProperty("--bg",b);r.setProperty("--fg",f);r.setProperty("--ac",a)}
+function applyBg(s,now){if(s===curBg)return;curBg=s;const [b,f,a]=SCH[s],r=document.documentElement.style;
+ if(bl){bl.getAnimations().forEach(x=>x.finish())}
+ if(reduce||now||instant){setVars(s);return}
+ r.setProperty("--fg",f);r.setProperty("--ac",a);
+ const down=scrollY>=lastY,x=(fine&&performance.now()-lpt<4000)?lpx:innerWidth/2,y=(fine&&performance.now()-lpt<4000)?lpy:(down?innerHeight:0);
+ const o=document.createElement("div");o.className="bloom";o.style.background=b;document.body.appendChild(o);bl=o;
+ const an=o.animate([{opacity:0},{opacity:1}],{duration:700,easing:"cubic-bezier(.4,0,.2,1)"});
+ an.onfinish=()=>{r.setProperty("--bg",b);o.remove();if(bl===o)bl=null}}
+addEventListener("scroll",()=>{setTimeout(()=>lastY=scrollY,60)},{passive:true});
+bgIO.disconnect();const bgIO2=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)applyBg(en.target.dataset.bg)}),{rootMargin:"-50% 0px -50% 0px"});
+document.querySelectorAll("[data-bg]").forEach(s=>bgIO2.observe(s));
+/* 3 · project cover zooms open into the case */
+function openFx(i,btn){if(reduce||!btn){openCase(i);return}const r=btn.getBoundingClientRect(),z=document.createElement("div");z.className="zoom";z.innerHTML=cover(WORK[i],i);z.style.cssText=`left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`;document.body.appendChild(z);
+ const H=innerWidth<=860?innerHeight*.48:innerHeight*.62;
+ z.animate([{left:r.left+"px",top:r.top+"px",width:r.width+"px",height:r.height+"px",borderRadius:"18px"},{left:"0px",top:"0px",width:innerWidth+"px",height:H+"px",borderRadius:"0px"}],{duration:720,easing:"cubic-bezier(.8,0,.2,1)",fill:"forwards"}).onfinish=()=>{const d=$("#dlg");d.classList.add("nofx");openCase(i);requestAnimationFrame(()=>{z.animate([{opacity:1},{opacity:0}],{duration:250,fill:"forwards"}).onfinish=()=>{z.remove();d.classList.remove("nofx")}})}}
+/* 4 · language switch wipe */
+function switchLang(){const nx=L==="en"?"ar":"en";wipe(nx==="ar"?"العربية":"English","EN ⇄ AR",()=>{L=nx;try{localStorage.setItem("hp-lang",L)}catch(e){}render();curBg="";applyBg([...document.querySelectorAll("[data-bg]")].find(s=>{const r=s.getBoundingClientRect();return r.top<=innerHeight/2&&r.bottom>=innerHeight/2})?.dataset.bg||"co",true)},"#FF5B2E","#0B0B0F","stripes")}
+/* 5 · scenes tilt in as they arrive */
+const sceneIO=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add("scene-in");sceneIO.unobserve(en.target)}}),{threshold:0,rootMargin:"0px 0px -12% 0px"});
+document.querySelectorAll(".sec:not(#disciplines)").forEach(s=>{s.classList.add("scene");sceneIO.observe(s)});
+
+/* 6 · case-to-case slide */
+{const go=d=>{if(reduce||!$("#dlg").open){nav(d);return}const c=$("#cvw"),dx=(d>0?-1:1)*(rtl()?-1:1);c.animate([{transform:"none",opacity:1},{transform:`translateX(${dx*60}px) rotate(${dx*1.5}deg)`,opacity:0}],{duration:260,easing:"cubic-bezier(.6,0,.4,1)"}).onfinish=()=>{nav(d);c.animate([{transform:`translateX(${-dx*60}px) rotate(${-dx*1.5}deg)`,opacity:0},{transform:"none",opacity:1}],{duration:420,easing:"cubic-bezier(.2,.8,.2,1)"})}};
+ for(const [id,d] of [["prev",-1],["next",1]]){const b=$("#"+id),nb=b.cloneNode(true);b.replaceWith(nb);nb.addEventListener("click",()=>go(d))}}
+/* 7 · jelly: rows lean with scroll speed */
+(function jelly(){if(!reduce){const k=Math.max(-4,Math.min(4,vel*.12));document.documentElement.style.setProperty("--jl",k.toFixed(2)+"deg")}requestAnimationFrame(jelly)})();
+/* 8 · closing a case folds it away */
+$("#dlg").addEventListener("cancel",e=>{e.preventDefault();closeFx()});
+function closeFx(){const d=$("#dlg");if(reduce){d.close();return}d.animate([{clipPath:"inset(0 0 0 0)"},{clipPath:"inset(0 0 100% 0)"}],{duration:520,easing:ease}).onfinish=()=>d.close()}
+{const c=$("#close"),nc=c.cloneNode(true);c.replaceWith(nc);nc.addEventListener("click",closeFx)}
+
+/* ===================== MENU IN MOTION ===================== */
+const nv=$("#nav"),nlab=$("#nlab"),nnum=$("#nnum"),pct=$("#pct"),ring=$("#ringP"),dots=$("#dots");
+let curSec="top",hideT=0;
+function rollTo(id){if(id===curSec&&nlab.children.length)return;const up=ORDER.indexOf(id)>ORDER.indexOf(curSec);curSec=id;const t=T[L][SEC[id][0]];
+ const old=[...nlab.children],nw=document.createElement("span");nw.textContent=t;nlab.appendChild(nw);
+ if(!reduce){nw.animate([{transform:`translateY(${up?110:-110}%)`},{transform:"none"}],{duration:600,easing:"cubic-bezier(.3,1.4,.5,1)"});old.forEach(o=>o.animate([{transform:"none",opacity:1},{transform:`translateY(${up?-110:110}%)`,opacity:0}],{duration:450,easing:"cubic-bezier(.7,0,.3,1)"}).onfinish=()=>o.remove())}else old.forEach(o=>o.remove());
+ nnum.textContent=String(ORDER.indexOf(id)+1).padStart(2,"0");if(!reduce)nnum.animate([{transform:"rotate(-90deg) scale(.4)",opacity:0},{transform:"none",opacity:1}],{duration:500,easing:"cubic-bezier(.3,1.6,.5,1)"});
+ dots.querySelectorAll("a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+id));
+ document.querySelectorAll("#menu a").forEach(a=>a.classList.toggle("here",a.getAttribute("href")==="#"+id));
+ if(!reduce){const lg=$(".logo i");lg.animate([{transform:"scale(1)"},{transform:"scale(2.4)"},{transform:"scale(1)"}],{duration:500,easing:"cubic-bezier(.3,1.6,.5,1)"})}}
+function buildDots(){dots.innerHTML=ORDER.map(id=>`<a href="#${id}" aria-label="${esc(T[L][SEC[id][0]])}"><span>${esc(T[L][SEC[id][0]])}</span></a>`).join("");nlab.innerHTML="";const c=curSec;curSec="";rollTo(c)}
+const secIO2=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)rollTo(en.target.id)}),{rootMargin:"-45% 0px -50% 0px"});
+ORDER.forEach(id=>{const el=document.getElementById(id);if(el)secIO2.observe(el)});
+let pdir=0;
+(function navLoop(){const y=scrollY,H=document.documentElement.scrollHeight-innerHeight,p=H>0?y/H:0;
+ nv.classList.toggle("solid",y>60);nv.classList.toggle("deep",y>innerHeight*.6);
+ if(!nv.classList.contains("open")&&!reduce){if(vel>3&&y>innerHeight)pdir=1;else if(vel<-2||y<innerHeight*.5)pdir=0;nv.classList.toggle("hide",pdir===1)}
+ ring.style.strokeDashoffset=(113*(1-p)).toFixed(1);pct.textContent=Math.round(p*100);
+ dots.classList.toggle("show",y>innerHeight*.6);
+ requestAnimationFrame(navLoop)})();
+/* peek: nudge the hidden bar back when the pointer reaches the top edge */
+addEventListener("pointermove",e=>{if(e.clientY<70&&nv.classList.contains("hide")){pdir=0;nv.classList.remove("hide")}},{passive:true});
+{const _r=render;render=function(){_r();buildDots()}}
+
+/*ROLES*/
+render();
+(document.fonts&&document.fonts.ready||Promise.resolve()).then(()=>setTimeout(buildParticles,50));
+}
+</script>
+</body>
+</html>
